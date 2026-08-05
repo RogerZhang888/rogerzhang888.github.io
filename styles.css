@@ -4527,17 +4527,16 @@ iframe {
     }
 
     .image {
-        max-width: 200px;
-        
-        margin-bottom: 20px;
+        max-width: 300px;
+        margin-top: 100px ;
     }
     .photo {
-        margin: auto;
-        margin-bottom: 200px;
+        margin-top: 50px !important;
     }
 
     .caption {
         font-size: 10px !important;
+        line-height: 1.5;
     }
 }
 
