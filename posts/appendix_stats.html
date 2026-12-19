@@ -1,0 +1,1220 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8">
+  <meta content="IE=edge" http-equiv="X-UA-Compatible">
+  <meta content="width=device-width,initial-scale=1" name="viewport">
+  <meta content="Appendix: year-by-year NBA MVP model predictions" name="description">
+  <meta content="Roger Zhang" name="author">
+  <meta name="msapplication-tap-highlight" content="no">
+
+  <link rel="apple-touch-icon" sizes="180x180" href="../assets/apple-icon-180x180.png">
+  <link href="../assets/favicon.ico" rel="icon">
+  <link href="../styles.css" rel="stylesheet">
+
+  <title>NBA MVP Prediction Appendix</title>
+
+  <style>
+    .post-content h1.post-title {
+      margin-top: 0;
+    }
+
+    .post-content h3.post-subheader {
+      font-size: 18px;
+      font-weight: 700;
+      line-height: 1.4;
+      margin: 35px 0 20px;
+    }
+
+    .post-content .table-responsive {
+      margin-bottom: 30px;
+      overflow-x: auto;
+    }
+
+    .post-content table.table {
+      width: auto;
+    }
+
+    .post-content table.metric-table {
+      width: max-content;
+      min-width: 0;
+      max-width: none;
+    }
+
+    .post-content table.table th,
+    .post-content table.table td {
+      white-space: nowrap;
+    }
+  </style>
+</head>
+
+<body>
+<header>
+  <nav class="navbar navbar-fixed-top navbar-default">
+    <div class="container">
+      <button type="button" class="navbar-toggle collapsed" data-toggle="collapse"
+        data-target="#navbar-collapse" aria-expanded="false">
+        <span class="sr-only">Toggle navigation</span>
+        <span class="icon-bar"></span>
+        <span class="icon-bar"></span>
+        <span class="icon-bar"></span>
+      </button>
+
+      <div class="collapse navbar-collapse navigation" id="navbar-collapse">
+        <ul class="nav navbar-nav">
+          <li><a href="../index.html" title="">01 : Home</a></li>
+          <li><a href="../resume.html" title="">02 : Resume</a></li>
+          <li><a href="../blog.html" title="">03 : Blog</a></li>
+        </ul>
+      </div>
+    </div>
+  </nav>
+</header>
+
+<main class="post-content">
+<h1 class="post-title">Year-by-year predictions for all models</h1>
+
+
+<p class="paragraph">The tables below show the predicted MVP, the actual MVP, and the actual MVP's rank in the model's season-level ranking. V1a and V1b start from 1990 since they don't have a validation stage. The other models use the common 2017–2026 test window. The metric comparison table at the bottom uses the same 2017–2026 test window for every model. Models V2, V3 and V4 are displaying results of the best hyperparameter configuration selected during the validation stage.</p>
+
+<h3 class="post-subheader">V1a: Linear regression</h3>
+
+<div class="table-responsive">
+  <table class="table table-bordered">
+    <thead>
+      <tr>
+        <th scope="col" style="text-align: right;">Season</th>
+        <th scope="col" style="text-align: left;">Predicted MVP</th>
+        <th scope="col" style="text-align: left;">Actual MVP</th>
+        <th scope="col" style="text-align: right;">Actual MVP rank</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr>
+        <td style="text-align: right;">1990</td>
+        <td style="text-align: left;">Michael Jordan</td>
+        <td style="text-align: left;">Magic Johnson</td>
+        <td style="text-align: right;">2</td>
+      </tr>
+      <tr>
+        <td style="text-align: right;">1991</td>
+        <td style="text-align: left;">Michael Jordan</td>
+        <td style="text-align: left;">Michael Jordan</td>
+        <td style="text-align: right;">1</td>
+      </tr>
+      <tr>
+        <td style="text-align: right;">1992</td>
+        <td style="text-align: left;">Michael Jordan</td>
+        <td style="text-align: left;">Michael Jordan</td>
+        <td style="text-align: right;">1</td>
+      </tr>
+      <tr>
+        <td style="text-align: right;">1993</td>
+        <td style="text-align: left;">Michael Jordan</td>
+        <td style="text-align: left;">Charles Barkley</td>
+        <td style="text-align: right;">2</td>
+      </tr>
+      <tr>
+        <td style="text-align: right;">1994</td>
+        <td style="text-align: left;">David Robinson</td>
+        <td style="text-align: left;">Hakeem Olajuwon</td>
+        <td style="text-align: right;">2</td>
+      </tr>
+      <tr>
+        <td style="text-align: right;">1995</td>
+        <td style="text-align: left;">David Robinson</td>
+        <td style="text-align: left;">David Robinson</td>
+        <td style="text-align: right;">1</td>
+      </tr>
+      <tr>
+        <td style="text-align: right;">1996</td>
+        <td style="text-align: left;">Michael Jordan</td>
+        <td style="text-align: left;">Michael Jordan</td>
+        <td style="text-align: right;">1</td>
+      </tr>
+      <tr>
+        <td style="text-align: right;">1997</td>
+        <td style="text-align: left;">Karl Malone</td>
+        <td style="text-align: left;">Karl Malone</td>
+        <td style="text-align: right;">1</td>
+      </tr>
+      <tr>
+        <td style="text-align: right;">1998</td>
+        <td style="text-align: left;">Karl Malone</td>
+        <td style="text-align: left;">Michael Jordan</td>
+        <td style="text-align: right;">2</td>
+      </tr>
+      <tr>
+        <td style="text-align: right;">1999</td>
+        <td style="text-align: left;">Karl Malone</td>
+        <td style="text-align: left;">Karl Malone</td>
+        <td style="text-align: right;">1</td>
+      </tr>
+      <tr>
+        <td style="text-align: right;">2000</td>
+        <td style="text-align: left;">Shaquille O'Neal</td>
+        <td style="text-align: left;">Shaquille O'Neal</td>
+        <td style="text-align: right;">1</td>
+      </tr>
+      <tr>
+        <td style="text-align: right;">2001</td>
+        <td style="text-align: left;">Shaquille O'Neal</td>
+        <td style="text-align: left;">Allen Iverson</td>
+        <td style="text-align: right;">12</td>
+      </tr>
+      <tr>
+        <td style="text-align: right;">2002</td>
+        <td style="text-align: left;">Shaquille O'Neal</td>
+        <td style="text-align: left;">Tim Duncan</td>
+        <td style="text-align: right;">2</td>
+      </tr>
+      <tr>
+        <td style="text-align: right;">2003</td>
+        <td style="text-align: left;">Kevin Garnett</td>
+        <td style="text-align: left;">Tim Duncan</td>
+        <td style="text-align: right;">4</td>
+      </tr>
+      <tr>
+        <td style="text-align: right;">2004</td>
+        <td style="text-align: left;">Kevin Garnett</td>
+        <td style="text-align: left;">Kevin Garnett</td>
+        <td style="text-align: right;">1</td>
+      </tr>
+      <tr>
+        <td style="text-align: right;">2005</td>
+        <td style="text-align: left;">Kevin Garnett</td>
+        <td style="text-align: left;">Steve Nash</td>
+        <td style="text-align: right;">30</td>
+      </tr>
+      <tr>
+        <td style="text-align: right;">2006</td>
+        <td style="text-align: left;">LeBron James</td>
+        <td style="text-align: left;">Steve Nash</td>
+        <td style="text-align: right;">18</td>
+      </tr>
+      <tr>
+        <td style="text-align: right;">2007</td>
+        <td style="text-align: left;">Kevin Garnett</td>
+        <td style="text-align: left;">Dirk Nowitzki</td>
+        <td style="text-align: right;">2</td>
+      </tr>
+      <tr>
+        <td style="text-align: right;">2008</td>
+        <td style="text-align: left;">LeBron James</td>
+        <td style="text-align: left;">Kobe Bryant</td>
+        <td style="text-align: right;">4</td>
+      </tr>
+      <tr>
+        <td style="text-align: right;">2009</td>
+        <td style="text-align: left;">LeBron James</td>
+        <td style="text-align: left;">LeBron James</td>
+        <td style="text-align: right;">1</td>
+      </tr>
+      <tr>
+        <td style="text-align: right;">2010</td>
+        <td style="text-align: left;">LeBron James</td>
+        <td style="text-align: left;">LeBron James</td>
+        <td style="text-align: right;">1</td>
+      </tr>
+      <tr>
+        <td style="text-align: right;">2011</td>
+        <td style="text-align: left;">LeBron James</td>
+        <td style="text-align: left;">Derrick Rose</td>
+        <td style="text-align: right;">9</td>
+      </tr>
+      <tr>
+        <td style="text-align: right;">2012</td>
+        <td style="text-align: left;">LeBron James</td>
+        <td style="text-align: left;">LeBron James</td>
+        <td style="text-align: right;">1</td>
+      </tr>
+      <tr>
+        <td style="text-align: right;">2013</td>
+        <td style="text-align: left;">LeBron James</td>
+        <td style="text-align: left;">LeBron James</td>
+        <td style="text-align: right;">1</td>
+      </tr>
+      <tr>
+        <td style="text-align: right;">2014</td>
+        <td style="text-align: left;">Kevin Durant</td>
+        <td style="text-align: left;">Kevin Durant</td>
+        <td style="text-align: right;">1</td>
+      </tr>
+      <tr>
+        <td style="text-align: right;">2015</td>
+        <td style="text-align: left;">Anthony Davis</td>
+        <td style="text-align: left;">Stephen Curry</td>
+        <td style="text-align: right;">2</td>
+      </tr>
+      <tr>
+        <td style="text-align: right;">2016</td>
+        <td style="text-align: left;">Stephen Curry</td>
+        <td style="text-align: left;">Stephen Curry</td>
+        <td style="text-align: right;">1</td>
+      </tr>
+      <tr>
+        <td style="text-align: right;">2017</td>
+        <td style="text-align: left;">LeBron James</td>
+        <td style="text-align: left;">Russell Westbrook</td>
+        <td style="text-align: right;">3</td>
+      </tr>
+      <tr>
+        <td style="text-align: right;">2018</td>
+        <td style="text-align: left;">LeBron James</td>
+        <td style="text-align: left;">James Harden</td>
+        <td style="text-align: right;">2</td>
+      </tr>
+      <tr>
+        <td style="text-align: right;">2019</td>
+        <td style="text-align: left;">James Harden</td>
+        <td style="text-align: left;">Giannis Antetokounmpo</td>
+        <td style="text-align: right;">2</td>
+      </tr>
+      <tr>
+        <td style="text-align: right;">2020</td>
+        <td style="text-align: left;">Giannis Antetokounmpo</td>
+        <td style="text-align: left;">Giannis Antetokounmpo</td>
+        <td style="text-align: right;">1</td>
+      </tr>
+      <tr>
+        <td style="text-align: right;">2021</td>
+        <td style="text-align: left;">Giannis Antetokounmpo</td>
+        <td style="text-align: left;">Nikola Jokić</td>
+        <td style="text-align: right;">3</td>
+      </tr>
+      <tr>
+        <td style="text-align: right;">2022</td>
+        <td style="text-align: left;">Nikola Jokić</td>
+        <td style="text-align: left;">Nikola Jokić</td>
+        <td style="text-align: right;">1</td>
+      </tr>
+      <tr>
+        <td style="text-align: right;">2023</td>
+        <td style="text-align: left;">Joel Embiid</td>
+        <td style="text-align: left;">Joel Embiid</td>
+        <td style="text-align: right;">1</td>
+      </tr>
+      <tr>
+        <td style="text-align: right;">2024</td>
+        <td style="text-align: left;">Giannis Antetokounmpo</td>
+        <td style="text-align: left;">Nikola Jokić</td>
+        <td style="text-align: right;">3</td>
+      </tr>
+      <tr>
+        <td style="text-align: right;">2025</td>
+        <td style="text-align: left;">Giannis Antetokounmpo</td>
+        <td style="text-align: left;">Shai Gilgeous-Alexander</td>
+        <td style="text-align: right;">3</td>
+      </tr>
+      <tr>
+        <td style="text-align: right;">2026</td>
+        <td style="text-align: left;">Nikola Jokić</td>
+        <td style="text-align: left;">Shai Gilgeous-Alexander</td>
+        <td style="text-align: right;">2</td>
+      </tr>
+    </tbody>
+  </table>
+</div>
+
+<div class="table-responsive">
+  <table class="table table-bordered metric-table">
+    <thead>
+      <tr>
+        <th scope="col" style="text-align: left;">Metric</th>
+        <th scope="col" style="text-align: right;">Result</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr>
+        <td style="text-align: left;">Top-1</td>
+        <td style="text-align: right;">30.00% (3/10)</td>
+      </tr>
+      <tr>
+        <td style="text-align: left;">Top-2</td>
+        <td style="text-align: right;">60.00% (6/10)</td>
+      </tr>
+      <tr>
+        <td style="text-align: left;">Top-3</td>
+        <td style="text-align: right;">100.00% (10/10)</td>
+      </tr>
+      <tr>
+        <td style="text-align: left;">MRR</td>
+        <td style="text-align: right;">0.5833</td>
+      </tr>
+    </tbody>
+  </table>
+</div>
+
+<h3 class="post-subheader">V1b: Better linear regression</h3>
+
+<div class="table-responsive">
+  <table class="table table-bordered">
+    <thead>
+      <tr>
+        <th scope="col" style="text-align: right;">Season</th>
+        <th scope="col" style="text-align: left;">Predicted MVP</th>
+        <th scope="col" style="text-align: left;">Actual MVP</th>
+        <th scope="col" style="text-align: right;">Actual MVP rank</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr>
+        <td style="text-align: right;">1990</td>
+        <td style="text-align: left;">Michael Jordan</td>
+        <td style="text-align: left;">Magic Johnson</td>
+        <td style="text-align: right;">2</td>
+      </tr>
+      <tr>
+        <td style="text-align: right;">1991</td>
+        <td style="text-align: left;">Michael Jordan</td>
+        <td style="text-align: left;">Michael Jordan</td>
+        <td style="text-align: right;">1</td>
+      </tr>
+      <tr>
+        <td style="text-align: right;">1992</td>
+        <td style="text-align: left;">Michael Jordan</td>
+        <td style="text-align: left;">Michael Jordan</td>
+        <td style="text-align: right;">1</td>
+      </tr>
+      <tr>
+        <td style="text-align: right;">1993</td>
+        <td style="text-align: left;">Charles Barkley</td>
+        <td style="text-align: left;">Charles Barkley</td>
+        <td style="text-align: right;">1</td>
+      </tr>
+      <tr>
+        <td style="text-align: right;">1994</td>
+        <td style="text-align: left;">Hakeem Olajuwon</td>
+        <td style="text-align: left;">Hakeem Olajuwon</td>
+        <td style="text-align: right;">1</td>
+      </tr>
+      <tr>
+        <td style="text-align: right;">1995</td>
+        <td style="text-align: left;">David Robinson</td>
+        <td style="text-align: left;">David Robinson</td>
+        <td style="text-align: right;">1</td>
+      </tr>
+      <tr>
+        <td style="text-align: right;">1996</td>
+        <td style="text-align: left;">Michael Jordan</td>
+        <td style="text-align: left;">Michael Jordan</td>
+        <td style="text-align: right;">1</td>
+      </tr>
+      <tr>
+        <td style="text-align: right;">1997</td>
+        <td style="text-align: left;">Karl Malone</td>
+        <td style="text-align: left;">Karl Malone</td>
+        <td style="text-align: right;">1</td>
+      </tr>
+      <tr>
+        <td style="text-align: right;">1998</td>
+        <td style="text-align: left;">Karl Malone</td>
+        <td style="text-align: left;">Michael Jordan</td>
+        <td style="text-align: right;">2</td>
+      </tr>
+      <tr>
+        <td style="text-align: right;">1999</td>
+        <td style="text-align: left;">Karl Malone</td>
+        <td style="text-align: left;">Karl Malone</td>
+        <td style="text-align: right;">1</td>
+      </tr>
+      <tr>
+        <td style="text-align: right;">2000</td>
+        <td style="text-align: left;">Shaquille O'Neal</td>
+        <td style="text-align: left;">Shaquille O'Neal</td>
+        <td style="text-align: right;">1</td>
+      </tr>
+      <tr>
+        <td style="text-align: right;">2001</td>
+        <td style="text-align: left;">Shaquille O'Neal</td>
+        <td style="text-align: left;">Allen Iverson</td>
+        <td style="text-align: right;">3</td>
+      </tr>
+      <tr>
+        <td style="text-align: right;">2002</td>
+        <td style="text-align: left;">Chris Webber</td>
+        <td style="text-align: left;">Tim Duncan</td>
+        <td style="text-align: right;">2</td>
+      </tr>
+      <tr>
+        <td style="text-align: right;">2003</td>
+        <td style="text-align: left;">Tim Duncan</td>
+        <td style="text-align: left;">Tim Duncan</td>
+        <td style="text-align: right;">1</td>
+      </tr>
+      <tr>
+        <td style="text-align: right;">2004</td>
+        <td style="text-align: left;">Kevin Garnett</td>
+        <td style="text-align: left;">Kevin Garnett</td>
+        <td style="text-align: right;">1</td>
+      </tr>
+      <tr>
+        <td style="text-align: right;">2005</td>
+        <td style="text-align: left;">Amar'e Stoudemire</td>
+        <td style="text-align: left;">Steve Nash</td>
+        <td style="text-align: right;">11</td>
+      </tr>
+      <tr>
+        <td style="text-align: right;">2006</td>
+        <td style="text-align: left;">LeBron James</td>
+        <td style="text-align: left;">Steve Nash</td>
+        <td style="text-align: right;">26</td>
+      </tr>
+      <tr>
+        <td style="text-align: right;">2007</td>
+        <td style="text-align: left;">Dirk Nowitzki</td>
+        <td style="text-align: left;">Dirk Nowitzki</td>
+        <td style="text-align: right;">1</td>
+      </tr>
+      <tr>
+        <td style="text-align: right;">2008</td>
+        <td style="text-align: left;">Kobe Bryant</td>
+        <td style="text-align: left;">Kobe Bryant</td>
+        <td style="text-align: right;">1</td>
+      </tr>
+      <tr>
+        <td style="text-align: right;">2009</td>
+        <td style="text-align: left;">LeBron James</td>
+        <td style="text-align: left;">LeBron James</td>
+        <td style="text-align: right;">1</td>
+      </tr>
+      <tr>
+        <td style="text-align: right;">2010</td>
+        <td style="text-align: left;">LeBron James</td>
+        <td style="text-align: left;">LeBron James</td>
+        <td style="text-align: right;">1</td>
+      </tr>
+      <tr>
+        <td style="text-align: right;">2011</td>
+        <td style="text-align: left;">LeBron James</td>
+        <td style="text-align: left;">Derrick Rose</td>
+        <td style="text-align: right;">2</td>
+      </tr>
+      <tr>
+        <td style="text-align: right;">2012</td>
+        <td style="text-align: left;">LeBron James</td>
+        <td style="text-align: left;">LeBron James</td>
+        <td style="text-align: right;">1</td>
+      </tr>
+      <tr>
+        <td style="text-align: right;">2013</td>
+        <td style="text-align: left;">LeBron James</td>
+        <td style="text-align: left;">LeBron James</td>
+        <td style="text-align: right;">1</td>
+      </tr>
+      <tr>
+        <td style="text-align: right;">2014</td>
+        <td style="text-align: left;">Kevin Durant</td>
+        <td style="text-align: left;">Kevin Durant</td>
+        <td style="text-align: right;">1</td>
+      </tr>
+      <tr>
+        <td style="text-align: right;">2015</td>
+        <td style="text-align: left;">Stephen Curry</td>
+        <td style="text-align: left;">Stephen Curry</td>
+        <td style="text-align: right;">1</td>
+      </tr>
+      <tr>
+        <td style="text-align: right;">2016</td>
+        <td style="text-align: left;">Stephen Curry</td>
+        <td style="text-align: left;">Stephen Curry</td>
+        <td style="text-align: right;">1</td>
+      </tr>
+      <tr>
+        <td style="text-align: right;">2017</td>
+        <td style="text-align: left;">Kevin Durant</td>
+        <td style="text-align: left;">Russell Westbrook</td>
+        <td style="text-align: right;">6</td>
+      </tr>
+      <tr>
+        <td style="text-align: right;">2018</td>
+        <td style="text-align: left;">James Harden</td>
+        <td style="text-align: left;">James Harden</td>
+        <td style="text-align: right;">1</td>
+      </tr>
+      <tr>
+        <td style="text-align: right;">2019</td>
+        <td style="text-align: left;">Giannis Antetokounmpo</td>
+        <td style="text-align: left;">Giannis Antetokounmpo</td>
+        <td style="text-align: right;">1</td>
+      </tr>
+      <tr>
+        <td style="text-align: right;">2020</td>
+        <td style="text-align: left;">Giannis Antetokounmpo</td>
+        <td style="text-align: left;">Giannis Antetokounmpo</td>
+        <td style="text-align: right;">1</td>
+      </tr>
+      <tr>
+        <td style="text-align: right;">2021</td>
+        <td style="text-align: left;">Joel Embiid</td>
+        <td style="text-align: left;">Nikola Jokić</td>
+        <td style="text-align: right;">3</td>
+      </tr>
+      <tr>
+        <td style="text-align: right;">2022</td>
+        <td style="text-align: left;">Giannis Antetokounmpo</td>
+        <td style="text-align: left;">Nikola Jokić</td>
+        <td style="text-align: right;">2</td>
+      </tr>
+      <tr>
+        <td style="text-align: right;">2023</td>
+        <td style="text-align: left;">Giannis Antetokounmpo</td>
+        <td style="text-align: left;">Joel Embiid</td>
+        <td style="text-align: right;">3</td>
+      </tr>
+      <tr>
+        <td style="text-align: right;">2024</td>
+        <td style="text-align: left;">Shai Gilgeous-Alexander</td>
+        <td style="text-align: left;">Nikola Jokić</td>
+        <td style="text-align: right;">4</td>
+      </tr>
+      <tr>
+        <td style="text-align: right;">2025</td>
+        <td style="text-align: left;">Shai Gilgeous-Alexander</td>
+        <td style="text-align: left;">Shai Gilgeous-Alexander</td>
+        <td style="text-align: right;">1</td>
+      </tr>
+      <tr>
+        <td style="text-align: right;">2026</td>
+        <td style="text-align: left;">Shai Gilgeous-Alexander</td>
+        <td style="text-align: left;">Shai Gilgeous-Alexander</td>
+        <td style="text-align: right;">1</td>
+      </tr>
+    </tbody>
+  </table>
+</div>
+
+<div class="table-responsive">
+  <table class="table table-bordered metric-table">
+    <thead>
+      <tr>
+        <th scope="col" style="text-align: left;">Metric</th>
+        <th scope="col" style="text-align: right;">Result</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr>
+        <td style="text-align: left;">Top-1</td>
+        <td style="text-align: right;">50.00% (5/10)</td>
+      </tr>
+      <tr>
+        <td style="text-align: left;">Top-2</td>
+        <td style="text-align: right;">60.00% (6/10)</td>
+      </tr>
+      <tr>
+        <td style="text-align: left;">Top-3</td>
+        <td style="text-align: right;">80.00% (8/10)</td>
+      </tr>
+      <tr>
+        <td style="text-align: left;">MRR</td>
+        <td style="text-align: right;">0.6583</td>
+      </tr>
+    </tbody>
+  </table>
+</div>
+
+<h3 class="post-subheader">V2: Random forest regression</h3>
+
+<div class="table-responsive">
+  <table class="table table-bordered">
+    <thead>
+      <tr>
+        <th scope="col" style="text-align: right;">Season</th>
+        <th scope="col" style="text-align: left;">Predicted MVP</th>
+        <th scope="col" style="text-align: left;">Actual MVP</th>
+        <th scope="col" style="text-align: right;">Actual MVP rank</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr>
+        <td style="text-align: right;">2017</td>
+        <td style="text-align: left;">Isaiah Thomas</td>
+        <td style="text-align: left;">Russell Westbrook</td>
+        <td style="text-align: right;">6</td>
+      </tr>
+      <tr>
+        <td style="text-align: right;">2018</td>
+        <td style="text-align: left;">James Harden</td>
+        <td style="text-align: left;">James Harden</td>
+        <td style="text-align: right;">1</td>
+      </tr>
+      <tr>
+        <td style="text-align: right;">2019</td>
+        <td style="text-align: left;">Giannis Antetokounmpo</td>
+        <td style="text-align: left;">Giannis Antetokounmpo</td>
+        <td style="text-align: right;">1</td>
+      </tr>
+      <tr>
+        <td style="text-align: right;">2020</td>
+        <td style="text-align: left;">Giannis Antetokounmpo</td>
+        <td style="text-align: left;">Giannis Antetokounmpo</td>
+        <td style="text-align: right;">1</td>
+      </tr>
+      <tr>
+        <td style="text-align: right;">2021</td>
+        <td style="text-align: left;">Joel Embiid</td>
+        <td style="text-align: left;">Nikola Jokić</td>
+        <td style="text-align: right;">2</td>
+      </tr>
+      <tr>
+        <td style="text-align: right;">2022</td>
+        <td style="text-align: left;">Giannis Antetokounmpo</td>
+        <td style="text-align: left;">Nikola Jokić</td>
+        <td style="text-align: right;">2</td>
+      </tr>
+      <tr>
+        <td style="text-align: right;">2023</td>
+        <td style="text-align: left;">Nikola Jokić</td>
+        <td style="text-align: left;">Joel Embiid</td>
+        <td style="text-align: right;">3</td>
+      </tr>
+      <tr>
+        <td style="text-align: right;">2024</td>
+        <td style="text-align: left;">Shai Gilgeous-Alexander</td>
+        <td style="text-align: left;">Nikola Jokić</td>
+        <td style="text-align: right;">2</td>
+      </tr>
+      <tr>
+        <td style="text-align: right;">2025</td>
+        <td style="text-align: left;">Shai Gilgeous-Alexander</td>
+        <td style="text-align: left;">Shai Gilgeous-Alexander</td>
+        <td style="text-align: right;">1</td>
+      </tr>
+      <tr>
+        <td style="text-align: right;">2026</td>
+        <td style="text-align: left;">Shai Gilgeous-Alexander</td>
+        <td style="text-align: left;">Shai Gilgeous-Alexander</td>
+        <td style="text-align: right;">1</td>
+      </tr>
+    </tbody>
+  </table>
+</div>
+
+<div class="table-responsive">
+  <table class="table table-bordered metric-table">
+    <thead>
+      <tr>
+        <th scope="col" style="text-align: left;">Metric</th>
+        <th scope="col" style="text-align: right;">Result</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr>
+        <td style="text-align: left;">Top-1</td>
+        <td style="text-align: right;">50.00% (5/10)</td>
+      </tr>
+      <tr>
+        <td style="text-align: left;">Top-2</td>
+        <td style="text-align: right;">80.00% (8/10)</td>
+      </tr>
+      <tr>
+        <td style="text-align: left;">Top-3</td>
+        <td style="text-align: right;">90.00% (9/10)</td>
+      </tr>
+      <tr>
+        <td style="text-align: left;">MRR</td>
+        <td style="text-align: right;">0.7000</td>
+      </tr>
+    </tbody>
+  </table>
+</div>
+
+<h3 class="post-subheader">V3: Gradient-boosted regression</h3>
+
+<p class="paragraph">These are the tuned best-configuration results.</p>
+
+<div class="table-responsive">
+  <table class="table table-bordered">
+    <thead>
+      <tr>
+        <th scope="col" style="text-align: right;">Season</th>
+        <th scope="col" style="text-align: left;">Predicted MVP</th>
+        <th scope="col" style="text-align: left;">Actual MVP</th>
+        <th scope="col" style="text-align: right;">Actual MVP rank</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr>
+        <td style="text-align: right;">2017</td>
+        <td style="text-align: left;">Isaiah Thomas</td>
+        <td style="text-align: left;">Russell Westbrook</td>
+        <td style="text-align: right;">5</td>
+      </tr>
+      <tr>
+        <td style="text-align: right;">2018</td>
+        <td style="text-align: left;">James Harden</td>
+        <td style="text-align: left;">James Harden</td>
+        <td style="text-align: right;">1</td>
+      </tr>
+      <tr>
+        <td style="text-align: right;">2019</td>
+        <td style="text-align: left;">Giannis Antetokounmpo</td>
+        <td style="text-align: left;">Giannis Antetokounmpo</td>
+        <td style="text-align: right;">1</td>
+      </tr>
+      <tr>
+        <td style="text-align: right;">2020</td>
+        <td style="text-align: left;">Giannis Antetokounmpo</td>
+        <td style="text-align: left;">Giannis Antetokounmpo</td>
+        <td style="text-align: right;">1</td>
+      </tr>
+      <tr>
+        <td style="text-align: right;">2021</td>
+        <td style="text-align: left;">Joel Embiid</td>
+        <td style="text-align: left;">Nikola Jokić</td>
+        <td style="text-align: right;">2</td>
+      </tr>
+      <tr>
+        <td style="text-align: right;">2022</td>
+        <td style="text-align: left;">Nikola Jokić</td>
+        <td style="text-align: left;">Nikola Jokić</td>
+        <td style="text-align: right;">1</td>
+      </tr>
+      <tr>
+        <td style="text-align: right;">2023</td>
+        <td style="text-align: left;">Nikola Jokić</td>
+        <td style="text-align: left;">Joel Embiid</td>
+        <td style="text-align: right;">4</td>
+      </tr>
+      <tr>
+        <td style="text-align: right;">2024</td>
+        <td style="text-align: left;">Nikola Jokić</td>
+        <td style="text-align: left;">Nikola Jokić</td>
+        <td style="text-align: right;">1</td>
+      </tr>
+      <tr>
+        <td style="text-align: right;">2025</td>
+        <td style="text-align: left;">Shai Gilgeous-Alexander</td>
+        <td style="text-align: left;">Shai Gilgeous-Alexander</td>
+        <td style="text-align: right;">1</td>
+      </tr>
+      <tr>
+        <td style="text-align: right;">2026</td>
+        <td style="text-align: left;">Shai Gilgeous-Alexander</td>
+        <td style="text-align: left;">Shai Gilgeous-Alexander</td>
+        <td style="text-align: right;">1</td>
+      </tr>
+    </tbody>
+  </table>
+</div>
+
+<div class="table-responsive">
+  <table class="table table-bordered metric-table">
+    <thead>
+      <tr>
+        <th scope="col" style="text-align: left;">Metric</th>
+        <th scope="col" style="text-align: right;">Result</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr>
+        <td style="text-align: left;">Top-1</td>
+        <td style="text-align: right;">70.00% (7/10)</td>
+      </tr>
+      <tr>
+        <td style="text-align: left;">Top-2</td>
+        <td style="text-align: right;">80.00% (8/10)</td>
+      </tr>
+      <tr>
+        <td style="text-align: left;">Top-3</td>
+        <td style="text-align: right;">80.00% (8/10)</td>
+      </tr>
+      <tr>
+        <td style="text-align: left;">MRR</td>
+        <td style="text-align: right;">0.7950</td>
+      </tr>
+    </tbody>
+  </table>
+</div>
+
+<h3 class="post-subheader">V4: LambdaMART learning-to-rank</h3>
+
+<div class="table-responsive">
+  <table class="table table-bordered">
+    <thead>
+      <tr>
+        <th scope="col" style="text-align: right;">Season</th>
+        <th scope="col" style="text-align: left;">Predicted MVP</th>
+        <th scope="col" style="text-align: left;">Actual MVP</th>
+        <th scope="col" style="text-align: right;">Actual MVP rank</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr>
+        <td style="text-align: right;">2017</td>
+        <td style="text-align: left;">James Harden</td>
+        <td style="text-align: left;">Russell Westbrook</td>
+        <td style="text-align: right;">3</td>
+      </tr>
+      <tr>
+        <td style="text-align: right;">2018</td>
+        <td style="text-align: left;">James Harden</td>
+        <td style="text-align: left;">James Harden</td>
+        <td style="text-align: right;">1</td>
+      </tr>
+      <tr>
+        <td style="text-align: right;">2019</td>
+        <td style="text-align: left;">James Harden</td>
+        <td style="text-align: left;">Giannis Antetokounmpo</td>
+        <td style="text-align: right;">2</td>
+      </tr>
+      <tr>
+        <td style="text-align: right;">2020</td>
+        <td style="text-align: left;">Giannis Antetokounmpo</td>
+        <td style="text-align: left;">Giannis Antetokounmpo</td>
+        <td style="text-align: right;">1</td>
+      </tr>
+      <tr>
+        <td style="text-align: right;">2021</td>
+        <td style="text-align: left;">Joel Embiid</td>
+        <td style="text-align: left;">Nikola Jokić</td>
+        <td style="text-align: right;">2</td>
+      </tr>
+      <tr>
+        <td style="text-align: right;">2022</td>
+        <td style="text-align: left;">Nikola Jokić</td>
+        <td style="text-align: left;">Nikola Jokić</td>
+        <td style="text-align: right;">1</td>
+      </tr>
+      <tr>
+        <td style="text-align: right;">2023</td>
+        <td style="text-align: left;">Giannis Antetokounmpo</td>
+        <td style="text-align: left;">Joel Embiid</td>
+        <td style="text-align: right;">3</td>
+      </tr>
+      <tr>
+        <td style="text-align: right;">2024</td>
+        <td style="text-align: left;">Shai Gilgeous-Alexander</td>
+        <td style="text-align: left;">Nikola Jokić</td>
+        <td style="text-align: right;">2</td>
+      </tr>
+      <tr>
+        <td style="text-align: right;">2025</td>
+        <td style="text-align: left;">Shai Gilgeous-Alexander</td>
+        <td style="text-align: left;">Shai Gilgeous-Alexander</td>
+        <td style="text-align: right;">1</td>
+      </tr>
+      <tr>
+        <td style="text-align: right;">2026</td>
+        <td style="text-align: left;">Shai Gilgeous-Alexander</td>
+        <td style="text-align: left;">Shai Gilgeous-Alexander</td>
+        <td style="text-align: right;">1</td>
+      </tr>
+    </tbody>
+  </table>
+</div>
+
+<div class="table-responsive">
+  <table class="table table-bordered metric-table">
+    <thead>
+      <tr>
+        <th scope="col" style="text-align: left;">Metric</th>
+        <th scope="col" style="text-align: right;">Result</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr>
+        <td style="text-align: left;">Top-1</td>
+        <td style="text-align: right;">50.00% (5/10)</td>
+      </tr>
+      <tr>
+        <td style="text-align: left;">Top-2</td>
+        <td style="text-align: right;">80.00% (8/10)</td>
+      </tr>
+      <tr>
+        <td style="text-align: left;">Top-3</td>
+        <td style="text-align: right;">100.00% (10/10)</td>
+      </tr>
+      <tr>
+        <td style="text-align: left;">MRR</td>
+        <td style="text-align: right;">0.7167</td>
+      </tr>
+    </tbody>
+  </table>
+</div>
+
+<h3 class="post-subheader">V5++: Advanced stats</h3>
+
+<p class="paragraph">These are the controlled <code>B_core_advanced</code> results using model V2. I've also included the 2027 prediction.</p>
+
+<div class="table-responsive">
+  <table class="table table-bordered">
+    <thead>
+      <tr>
+        <th scope="col" style="text-align: right;">Season</th>
+        <th scope="col" style="text-align: left;">Predicted MVP</th>
+        <th scope="col" style="text-align: left;">Actual MVP</th>
+        <th scope="col" style="text-align: right;">Actual MVP rank</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr>
+        <td style="text-align: right;">2017</td>
+        <td style="text-align: left;">Isaiah Thomas</td>
+        <td style="text-align: left;">Russell Westbrook</td>
+        <td style="text-align: right;">5</td>
+      </tr>
+      <tr>
+        <td style="text-align: right;">2018</td>
+        <td style="text-align: left;">James Harden</td>
+        <td style="text-align: left;">James Harden</td>
+        <td style="text-align: right;">1</td>
+      </tr>
+      <tr>
+        <td style="text-align: right;">2019</td>
+        <td style="text-align: left;">Giannis Antetokounmpo</td>
+        <td style="text-align: left;">Giannis Antetokounmpo</td>
+        <td style="text-align: right;">1</td>
+      </tr>
+      <tr>
+        <td style="text-align: right;">2020</td>
+        <td style="text-align: left;">Giannis Antetokounmpo</td>
+        <td style="text-align: left;">Giannis Antetokounmpo</td>
+        <td style="text-align: right;">1</td>
+      </tr>
+      <tr>
+        <td style="text-align: right;">2021</td>
+        <td style="text-align: left;">Nikola Jokić</td>
+        <td style="text-align: left;">Nikola Jokić</td>
+        <td style="text-align: right;">1</td>
+      </tr>
+      <tr>
+        <td style="text-align: right;">2022</td>
+        <td style="text-align: left;">Nikola Jokić</td>
+        <td style="text-align: left;">Nikola Jokić</td>
+        <td style="text-align: right;">1</td>
+      </tr>
+      <tr>
+        <td style="text-align: right;">2023</td>
+        <td style="text-align: left;">Nikola Jokić</td>
+        <td style="text-align: left;">Joel Embiid</td>
+        <td style="text-align: right;">2</td>
+      </tr>
+      <tr>
+        <td style="text-align: right;">2024</td>
+        <td style="text-align: left;">Nikola Jokić</td>
+        <td style="text-align: left;">Nikola Jokić</td>
+        <td style="text-align: right;">1</td>
+      </tr>
+      <tr>
+        <td style="text-align: right;">2025</td>
+        <td style="text-align: left;">Shai Gilgeous-Alexander</td>
+        <td style="text-align: left;">Shai Gilgeous-Alexander</td>
+        <td style="text-align: right;">1</td>
+      </tr>
+      <tr>
+        <td style="text-align: right;">2026</td>
+        <td style="text-align: left;">Shai Gilgeous-Alexander</td>
+        <td style="text-align: left;">Shai Gilgeous-Alexander</td>
+        <td style="text-align: right;">1</td>
+      </tr>
+      <tr>
+        <td style="text-align: right;">2027</td>
+        <td style="text-align: left;">Victor Wembanyama</td>
+        <td style="text-align: left;">?</td>
+        <td style="text-align: right;">?</td>
+      </tr>
+    </tbody>
+  </table>
+</div>
+
+<div class="table-responsive">
+  <table class="table table-bordered metric-table">
+    <thead>
+      <tr>
+        <th scope="col" style="text-align: left;">Metric</th>
+        <th scope="col" style="text-align: right;">Result</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr>
+        <td style="text-align: left;">Top-1</td>
+        <td style="text-align: right;">80.00% (8/10)</td>
+      </tr>
+      <tr>
+        <td style="text-align: left;">Top-2</td>
+        <td style="text-align: right;">90.00% (9/10)</td>
+      </tr>
+      <tr>
+        <td style="text-align: left;">Top-3</td>
+        <td style="text-align: right;">90.00% (9/10)</td>
+      </tr>
+      <tr>
+        <td style="text-align: left;">MRR</td>
+        <td style="text-align: right;">0.8700</td>
+      </tr>
+    </tbody>
+  </table>
+</div>
+
+<h2 class="post-header">Summary</h2>
+
+<p class="paragraph">Each number represents the actual MVP's predicted finish in the 2017–2026 test window.</p>
+
+<div class="table-responsive">
+  <table class="table table-bordered">
+    <thead>
+      <tr>
+        <th scope="col" style="text-align: right;">Season</th>
+        <th scope="col" style="text-align: right;">V1a</th>
+        <th scope="col" style="text-align: right;">V1b</th>
+        <th scope="col" style="text-align: right;">V2</th>
+        <th scope="col" style="text-align: right;">V3</th>
+        <th scope="col" style="text-align: right;">V4</th>
+        <th scope="col" style="text-align: right;">V5++</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr>
+        <td style="text-align: right;">2017</td>
+        <td style="text-align: right;">3</td>
+        <td style="text-align: right;">6</td>
+        <td style="text-align: right;">6</td>
+        <td style="text-align: right;">5</td>
+        <td style="text-align: right;">3</td>
+        <td style="text-align: right;">5</td>
+      </tr>
+      <tr>
+        <td style="text-align: right;">2018</td>
+        <td style="text-align: right;">2</td>
+        <td style="text-align: right;">1</td>
+        <td style="text-align: right;">1</td>
+        <td style="text-align: right;">1</td>
+        <td style="text-align: right;">1</td>
+        <td style="text-align: right;">1</td>
+      </tr>
+      <tr>
+        <td style="text-align: right;">2019</td>
+        <td style="text-align: right;">2</td>
+        <td style="text-align: right;">1</td>
+        <td style="text-align: right;">1</td>
+        <td style="text-align: right;">1</td>
+        <td style="text-align: right;">2</td>
+        <td style="text-align: right;">1</td>
+      </tr>
+      <tr>
+        <td style="text-align: right;">2020</td>
+        <td style="text-align: right;">1</td>
+        <td style="text-align: right;">1</td>
+        <td style="text-align: right;">1</td>
+        <td style="text-align: right;">1</td>
+        <td style="text-align: right;">1</td>
+        <td style="text-align: right;">1</td>
+      </tr>
+      <tr>
+        <td style="text-align: right;">2021</td>
+        <td style="text-align: right;">3</td>
+        <td style="text-align: right;">3</td>
+        <td style="text-align: right;">2</td>
+        <td style="text-align: right;">2</td>
+        <td style="text-align: right;">2</td>
+        <td style="text-align: right;">1</td>
+      </tr>
+      <tr>
+        <td style="text-align: right;">2022</td>
+        <td style="text-align: right;">1</td>
+        <td style="text-align: right;">2</td>
+        <td style="text-align: right;">2</td>
+        <td style="text-align: right;">1</td>
+        <td style="text-align: right;">1</td>
+        <td style="text-align: right;">1</td>
+      </tr>
+      <tr>
+        <td style="text-align: right;">2023</td>
+        <td style="text-align: right;">1</td>
+        <td style="text-align: right;">3</td>
+        <td style="text-align: right;">3</td>
+        <td style="text-align: right;">4</td>
+        <td style="text-align: right;">3</td>
+        <td style="text-align: right;">2</td>
+      </tr>
+      <tr>
+        <td style="text-align: right;">2024</td>
+        <td style="text-align: right;">3</td>
+        <td style="text-align: right;">4</td>
+        <td style="text-align: right;">2</td>
+        <td style="text-align: right;">1</td>
+        <td style="text-align: right;">2</td>
+        <td style="text-align: right;">1</td>
+      </tr>
+      <tr>
+        <td style="text-align: right;">2025</td>
+        <td style="text-align: right;">3</td>
+        <td style="text-align: right;">1</td>
+        <td style="text-align: right;">1</td>
+        <td style="text-align: right;">1</td>
+        <td style="text-align: right;">1</td>
+        <td style="text-align: right;">1</td>
+      </tr>
+      <tr>
+        <td style="text-align: right;">2026</td>
+        <td style="text-align: right;">2</td>
+        <td style="text-align: right;">1</td>
+        <td style="text-align: right;">1</td>
+        <td style="text-align: right;">1</td>
+        <td style="text-align: right;">1</td>
+        <td style="text-align: right;">1</td>
+      </tr>
+      <tr>
+        <td style="text-align: right;">Top-1</td>
+        <td style="text-align: right;">30%</td>
+        <td style="text-align: right;">50%</td>
+        <td style="text-align: right;">50%</td>
+        <td style="text-align: right;">70%</td>
+        <td style="text-align: right;">50%</td>
+        <td style="text-align: right;">80%</td>
+      </tr>
+      <tr>
+        <td style="text-align: right;">Top-2</td>
+        <td style="text-align: right;">60%</td>
+        <td style="text-align: right;">60%</td>
+        <td style="text-align: right;">80%</td>
+        <td style="text-align: right;">80%</td>
+        <td style="text-align: right;">80%</td>
+        <td style="text-align: right;">90%</td>
+      </tr>
+      <tr>
+        <td style="text-align: right;">Top-3</td>
+        <td style="text-align: right;">100%</td>
+        <td style="text-align: right;">80%</td>
+        <td style="text-align: right;">90%</td>
+        <td style="text-align: right;">80%</td>
+        <td style="text-align: right;">100%</td>
+        <td style="text-align: right;">90%</td>
+      </tr>
+      <tr>
+        <td style="text-align: right;">MRR</td>
+        <td style="text-align: right;">0.5833</td>
+        <td style="text-align: right;">0.6583</td>
+        <td style="text-align: right;">0.7000</td>
+        <td style="text-align: right;">0.7950</td>
+        <td style="text-align: right;">0.7167</td>
+        <td style="text-align: right;">0.8700</td>
+      </tr>
+    </tbody>
+  </table>
+</div>
+</main>
+
+<footer class="footer-container text-center">
+  <div class="container">
+    <div class="row">
+      <div class="col-xs-12">
+        <p>© 2027 Roger Zhang</p>
+      </div>
+    </div>
+  </div>
+</footer>
+
+<script>
+  document.addEventListener("DOMContentLoaded", function (event) {
+    navActivePage();
+  });
+</script>
+<script type="text/javascript" src="../main.js"></script>
+</body>
+
+</html>
+
+

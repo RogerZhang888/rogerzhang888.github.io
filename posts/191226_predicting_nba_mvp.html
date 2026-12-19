@@ -1,0 +1,1594 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8">
+  <meta content="IE=edge" http-equiv="X-UA-Compatible">
+  <meta content="width=device-width,initial-scale=1" name="viewport">
+  <meta content="Predicting the NBA MVP with machine learning" name="description">
+  <meta content="Roger Zhang" name="author">
+  <meta name="msapplication-tap-highlight" content="no">
+
+  <link rel="apple-touch-icon" sizes="180x180" href="../assets/apple-icon-180x180.png">
+  <link href="../assets/favicon.ico" rel="icon">
+  <link href="../styles.css" rel="stylesheet">
+
+  <title>Predicting the NBA MVP</title>
+  
+  <style>
+    .post-content h1.post-title {
+      margin-top: 0;
+    }
+
+    .post-content h3.post-subheader {
+      font-size: 18px;
+      font-weight: 700;
+      line-height: 1.4;
+      margin: 35px 0 20px;
+    }
+
+    .post-content .table-responsive {
+      margin-bottom: 30px;
+      overflow-x: auto;
+    }
+
+    .post-content table.table {
+      width: auto;
+    }
+
+    .post-content table.table th,
+    .post-content table.table td {
+      white-space: nowrap;
+    }
+
+    .post-content table.imported-data-table th:nth-child(8),
+    .post-content table.imported-data-table td:nth-child(8) {
+      font-weight: 700;
+    }
+
+    .post-content pre {
+      margin: 20px 0 30px;
+      overflow-x: auto;
+    }
+
+    .post-content pre code {
+      display: block;
+      white-space: pre-wrap;
+      overflow-wrap: anywhere;
+    }
+
+    .post-content pre code.language-text {
+      font-size: 16px;
+    }
+
+    .post-content li {
+      line-height: 2;
+      margin-bottom: 6px;
+    }
+
+    .post-content .footnotes {
+      font-size: 14px;
+      line-height: 1.7;
+      padding-left: 25px;
+    }
+
+    @media (max-width: 767px) {
+      .post-content pre code.language-text {
+        font-size: 14px;
+      }
+
+      .post-content table.table {
+        width: auto;
+      }
+    }
+  </style>
+</head>
+
+<body>
+<header>
+  <nav class="navbar navbar-fixed-top navbar-default">
+    <div class="container">
+      <button type="button" class="navbar-toggle collapsed" data-toggle="collapse"
+        data-target="#navbar-collapse" aria-expanded="false">
+        <span class="sr-only">Toggle navigation</span>
+        <span class="icon-bar"></span>
+        <span class="icon-bar"></span>
+        <span class="icon-bar"></span>
+      </button>
+
+      <div class="collapse navbar-collapse navigation" id="navbar-collapse">
+        <ul class="nav navbar-nav">
+          <li><a href="../index.html" title="">01 : Home</a></li>
+          <li><a href="../resume.html" title="">02 : Resume</a></li>
+          <li><a href="../blog.html" title="">03 : Blog</a></li>
+        </ul>
+      </div>
+    </div>
+  </nav>
+</header>
+
+<main class="post-content">
+<h1 class="post-title">Predicting the NBA MVP</h1>
+<div class="post-date">191226</div>
+<p class="paragraph">I'm a huge basketball fan, and one of the things I've always wanted to try is predicting the NBA MVP. If you follow the NBA closely like I do, you know that the MVP criteria is rather arbitrary — the criteria and goalposts shift every year. Essentially, we are using statistics to predict a somewhat unstatistical award. Let's give it a try nonetheless.</p>
+
+<h2 class="post-header">Some context</h2>
+
+<p class="paragraph">The NBA Most Valuable Player (MVP) is determined through a modified <a href="https://en.wikipedia.org/wiki/Borda_count" target="blank">Borda count voting system</a>. Under this system, higher-ranked votes are assigned greater weights: a first-place vote is worth 10 points, followed by 7, 5, 3, and 1 point for second through fifth place, respectively. The player who accumulates the most points at the end of the voting process is crowned the MVP. For instance, here are the 2025-26 voting results:</p>
+
+<div class="table-responsive">
+  <table class="table table-bordered">
+    <thead>
+      <tr>
+        <th scope="col" style="text-align: left;">Rank</th>
+        <th scope="col" style="text-align: left;">Player</th>
+        <th scope="col" style="text-align: right;">1st-place votes</th>
+        <th scope="col" style="text-align: right;">Points</th>
+        <th scope="col" style="text-align: right;">Share</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr>
+        <td style="text-align: left;">1</td>
+        <td style="text-align: left;">Shai Gilgeous-Alexander</td>
+        <td style="text-align: right;">83</td>
+        <td style="text-align: right;">939</td>
+        <td style="text-align: right;">93.9%</td>
+      </tr>
+      <tr>
+        <td style="text-align: left;">2</td>
+        <td style="text-align: left;">Nikola Jokić</td>
+        <td style="text-align: right;">10</td>
+        <td style="text-align: right;">634</td>
+        <td style="text-align: right;">63.4%</td>
+      </tr>
+      <tr>
+        <td style="text-align: left;">3</td>
+        <td style="text-align: left;">Victor Wembanyama</td>
+        <td style="text-align: right;">5</td>
+        <td style="text-align: right;">569</td>
+        <td style="text-align: right;">56.9%</td>
+      </tr>
+      <tr>
+        <td style="text-align: left;">4</td>
+        <td style="text-align: left;">Luka Dončić</td>
+        <td style="text-align: right;">0</td>
+        <td style="text-align: right;">250</td>
+        <td style="text-align: right;">25.0%</td>
+      </tr>
+      <tr>
+        <td style="text-align: left;">5</td>
+        <td style="text-align: left;">Cade Cunningham</td>
+        <td style="text-align: right;">2</td>
+        <td style="text-align: right;">117</td>
+        <td style="text-align: right;">11.7%</td>
+      </tr>
+      <tr>
+        <td style="text-align: left;">6</td>
+        <td style="text-align: left;">Jaylen Brown</td>
+        <td style="text-align: right;">0</td>
+        <td style="text-align: right;">89</td>
+        <td style="text-align: right;">8.9%</td>
+      </tr>
+      <tr>
+        <td style="text-align: left;">7T</td>
+        <td style="text-align: left;">Kawhi Leonard</td>
+        <td style="text-align: right;">0</td>
+        <td style="text-align: right;">1</td>
+        <td style="text-align: right;">0.1%</td>
+      </tr>
+      <tr>
+        <td style="text-align: left;">7T</td>
+        <td style="text-align: left;">Donovan Mitchell</td>
+        <td style="text-align: right;">0</td>
+        <td style="text-align: right;">1</td>
+        <td style="text-align: right;">0.1%</td>
+      </tr>
+    </tbody>
+  </table>
+</div>
+
+<p class="paragraph">Rather than predicting the MVP directly, we can predict each player's award share, defined as the proportion of the maximum possible voting points that the player receives. Since award share is a continuous numerical variable, we can formulate this task as a supervised regression problem, with the player receiving the highest predicted award share being our predicted MVP.</p>
+
+<p class="paragraph">We can use historical MVP voting results to conclude that the MVP for each season is very highly supported. On average, the eventual winner receives 73.5% of first-place votes. In fact, from 2008 - 2026 (19 seasons), the MVP winner received 82.2% of first-place votes, while the runner-up received 12.9%. Safe to say, there wasn't too much debate among the voters in recent years.<sup id="fnref-1"><a href="#fn-1">1</a></sup> In this project we are only going to be concerned with predicting the first place finisher, so we aim to optimise for this metric.</p>
+
+<p class="paragraph">Having established the problem, let's begin by exploring the data.</p>
+
+<h2 class="post-header">Importing data</h2>
+
+<p class="paragraph">Almost all historical NBA statistics can be found on <a href="https://www.basketball-reference.com/" target="_blank" rel="noopener noreferrer">Basketball Reference</a>. For our purposes, we simply scrape the 1980-2026 season stats and the MVP voting results. Here is a small snippet of the 2025-26 season stats — top 10 players sorted by points per game:</p>
+
+<div class="table-responsive">
+  <table class="table table-bordered imported-data-table">
+    <thead>
+      <tr><th scope="col">Player</th><th scope="col" style="text-align: right;">Age</th><th scope="col">Team</th><th scope="col">Pos</th><th scope="col" style="text-align: right;">G</th><th scope="col" style="text-align: right;">GS</th><th scope="col" style="text-align: right;">MP</th><th scope="col" style="text-align: right;">PTS</th><th scope="col" style="text-align: right;">FG</th><th scope="col" style="text-align: right;">FGA</th><th scope="col" style="text-align: right;">FG%</th><th scope="col" style="text-align: right;">3P</th><th scope="col" style="text-align: right;">3PA</th><th scope="col" style="text-align: right;">3P%</th><th scope="col" style="text-align: right;">2P</th><th scope="col" style="text-align: right;">2PA</th><th scope="col" style="text-align: right;">2P%</th><th scope="col" style="text-align: right;">eFG%</th><th scope="col" style="text-align: right;">FT</th><th scope="col" style="text-align: right;">FTA</th><th scope="col" style="text-align: right;">FT%</th><th scope="col" style="text-align: right;">ORB</th><th scope="col" style="text-align: right;">DRB</th><th scope="col" style="text-align: right;">TRB</th><th scope="col" style="text-align: right;">AST</th><th scope="col" style="text-align: right;">STL</th><th scope="col" style="text-align: right;">BLK</th><th scope="col" style="text-align: right;">TOV</th><th scope="col" style="text-align: right;">PF</th></tr>
+    </thead>
+    <tbody>
+      <tr><td>Luka Dončić</td><td style="text-align: right;">26</td><td>LAL</td><td>PG</td><td style="text-align: right;">64</td><td style="text-align: right;">64</td><td style="text-align: right;">35.8</td><td style="text-align: right;">33.5</td><td style="text-align: right;">10.8</td><td style="text-align: right;">22.8</td><td style="text-align: right;">.476</td><td style="text-align: right;">4.0</td><td style="text-align: right;">10.8</td><td style="text-align: right;">.366</td><td style="text-align: right;">6.9</td><td style="text-align: right;">11.9</td><td style="text-align: right;">.575</td><td style="text-align: right;">.563</td><td style="text-align: right;">7.9</td><td style="text-align: right;">10.1</td><td style="text-align: right;">.780</td><td style="text-align: right;">0.6</td><td style="text-align: right;">7.1</td><td style="text-align: right;">7.7</td><td style="text-align: right;">8.3</td><td style="text-align: right;">1.6</td><td style="text-align: right;">0.5</td><td style="text-align: right;">4.0</td><td style="text-align: right;">2.4</td></tr>
+      <tr><td>Shai Gilgeous-Alexander</td><td style="text-align: right;">27</td><td>OKC</td><td>PG</td><td style="text-align: right;">68</td><td style="text-align: right;">68</td><td style="text-align: right;">33.2</td><td style="text-align: right;">31.1</td><td style="text-align: right;">10.8</td><td style="text-align: right;">19.4</td><td style="text-align: right;">.553</td><td style="text-align: right;">1.7</td><td style="text-align: right;">4.4</td><td style="text-align: right;">.386</td><td style="text-align: right;">9.1</td><td style="text-align: right;">15.0</td><td style="text-align: right;">.602</td><td style="text-align: right;">.597</td><td style="text-align: right;">7.9</td><td style="text-align: right;">9.0</td><td style="text-align: right;">.879</td><td style="text-align: right;">0.6</td><td style="text-align: right;">3.7</td><td style="text-align: right;">4.3</td><td style="text-align: right;">6.6</td><td style="text-align: right;">1.4</td><td style="text-align: right;">0.8</td><td style="text-align: right;">2.2</td><td style="text-align: right;">2.0</td></tr>
+      <tr><td>Anthony Edwards</td><td style="text-align: right;">24</td><td>MIN</td><td>SG</td><td style="text-align: right;">61</td><td style="text-align: right;">60</td><td style="text-align: right;">35.0</td><td style="text-align: right;">28.8</td><td style="text-align: right;">9.9</td><td style="text-align: right;">20.2</td><td style="text-align: right;">.489</td><td style="text-align: right;">3.4</td><td style="text-align: right;">8.4</td><td style="text-align: right;">.399</td><td style="text-align: right;">6.5</td><td style="text-align: right;">11.8</td><td style="text-align: right;">.554</td><td style="text-align: right;">.572</td><td style="text-align: right;">5.7</td><td style="text-align: right;">7.2</td><td style="text-align: right;">.796</td><td style="text-align: right;">0.6</td><td style="text-align: right;">4.4</td><td style="text-align: right;">5.0</td><td style="text-align: right;">3.7</td><td style="text-align: right;">1.4</td><td style="text-align: right;">0.8</td><td style="text-align: right;">2.9</td><td style="text-align: right;">1.9</td></tr>
+      <tr><td>Jaylen Brown</td><td style="text-align: right;">29</td><td>BOS</td><td>SF</td><td style="text-align: right;">71</td><td style="text-align: right;">71</td><td style="text-align: right;">34.4</td><td style="text-align: right;">28.7</td><td style="text-align: right;">10.4</td><td style="text-align: right;">21.7</td><td style="text-align: right;">.477</td><td style="text-align: right;">2.0</td><td style="text-align: right;">5.7</td><td style="text-align: right;">.347</td><td style="text-align: right;">8.4</td><td style="text-align: right;">16.0</td><td style="text-align: right;">.523</td><td style="text-align: right;">.522</td><td style="text-align: right;">6.0</td><td style="text-align: right;">7.5</td><td style="text-align: right;">.795</td><td style="text-align: right;">1.1</td><td style="text-align: right;">5.8</td><td style="text-align: right;">6.9</td><td style="text-align: right;">5.1</td><td style="text-align: right;">1.0</td><td style="text-align: right;">0.4</td><td style="text-align: right;">3.6</td><td style="text-align: right;">2.7</td></tr>
+      <tr><td>Tyrese Maxey</td><td style="text-align: right;">25</td><td>PHI</td><td>PG</td><td style="text-align: right;">70</td><td style="text-align: right;">70</td><td style="text-align: right;">38.0</td><td style="text-align: right;">28.3</td><td style="text-align: right;">9.9</td><td style="text-align: right;">21.4</td><td style="text-align: right;">.462</td><td style="text-align: right;">3.1</td><td style="text-align: right;">8.6</td><td style="text-align: right;">.367</td><td style="text-align: right;">6.8</td><td style="text-align: right;">12.9</td><td style="text-align: right;">.525</td><td style="text-align: right;">.536</td><td style="text-align: right;">5.3</td><td style="text-align: right;">6.0</td><td style="text-align: right;">.892</td><td style="text-align: right;">0.3</td><td style="text-align: right;">3.8</td><td style="text-align: right;">4.1</td><td style="text-align: right;">6.6</td><td style="text-align: right;">1.9</td><td style="text-align: right;">0.8</td><td style="text-align: right;">2.4</td><td style="text-align: right;">2.2</td></tr>
+      <tr><td>Kawhi Leonard</td><td style="text-align: right;">34</td><td>LAC</td><td>SF</td><td style="text-align: right;">65</td><td style="text-align: right;">65</td><td style="text-align: right;">32.1</td><td style="text-align: right;">27.9</td><td style="text-align: right;">9.8</td><td style="text-align: right;">19.4</td><td style="text-align: right;">.505</td><td style="text-align: right;">2.6</td><td style="text-align: right;">6.8</td><td style="text-align: right;">.387</td><td style="text-align: right;">7.1</td><td style="text-align: right;">12.5</td><td style="text-align: right;">.569</td><td style="text-align: right;">.573</td><td style="text-align: right;">5.7</td><td style="text-align: right;">6.4</td><td style="text-align: right;">.892</td><td style="text-align: right;">1.1</td><td style="text-align: right;">5.3</td><td style="text-align: right;">6.4</td><td style="text-align: right;">3.6</td><td style="text-align: right;">1.9</td><td style="text-align: right;">0.4</td><td style="text-align: right;">2.0</td><td style="text-align: right;">1.2</td></tr>
+      <tr><td>Donovan Mitchell</td><td style="text-align: right;">29</td><td>CLE</td><td>SG</td><td style="text-align: right;">70</td><td style="text-align: right;">70</td><td style="text-align: right;">33.5</td><td style="text-align: right;">27.9</td><td style="text-align: right;">9.7</td><td style="text-align: right;">20.0</td><td style="text-align: right;">.483</td><td style="text-align: right;">3.2</td><td style="text-align: right;">8.8</td><td style="text-align: right;">.364</td><td style="text-align: right;">6.5</td><td style="text-align: right;">11.2</td><td style="text-align: right;">.577</td><td style="text-align: right;">.563</td><td style="text-align: right;">5.3</td><td style="text-align: right;">6.1</td><td style="text-align: right;">.865</td><td style="text-align: right;">0.7</td><td style="text-align: right;">3.8</td><td style="text-align: right;">4.5</td><td style="text-align: right;">5.7</td><td style="text-align: right;">1.5</td><td style="text-align: right;">0.3</td><td style="text-align: right;">2.8</td><td style="text-align: right;">2.3</td></tr>
+      <tr><td>Nikola Jokić</td><td style="text-align: right;">30</td><td>DEN</td><td>C</td><td style="text-align: right;">65</td><td style="text-align: right;">65</td><td style="text-align: right;">34.8</td><td style="text-align: right;">27.7</td><td style="text-align: right;">9.9</td><td style="text-align: right;">17.4</td><td style="text-align: right;">.569</td><td style="text-align: right;">1.7</td><td style="text-align: right;">4.5</td><td style="text-align: right;">.380</td><td style="text-align: right;">8.2</td><td style="text-align: right;">12.9</td><td style="text-align: right;">.636</td><td style="text-align: right;">.618</td><td style="text-align: right;">6.1</td><td style="text-align: right;">7.4</td><td style="text-align: right;">.831</td><td style="text-align: right;">3.0</td><td style="text-align: right;">9.9</td><td style="text-align: right;">12.9</td><td style="text-align: right;">10.7</td><td style="text-align: right;">1.4</td><td style="text-align: right;">0.8</td><td style="text-align: right;">3.7</td><td style="text-align: right;">2.7</td></tr>
+      <tr><td>Giannis Antetokounmpo</td><td style="text-align: right;">31</td><td>MIL</td><td>PF</td><td style="text-align: right;">36</td><td style="text-align: right;">36</td><td style="text-align: right;">28.9</td><td style="text-align: right;">27.6</td><td style="text-align: right;">10.4</td><td style="text-align: right;">16.6</td><td style="text-align: right;">.624</td><td style="text-align: right;">0.4</td><td style="text-align: right;">1.3</td><td style="text-align: right;">.333</td><td style="text-align: right;">9.9</td><td style="text-align: right;">15.4</td><td style="text-align: right;">.647</td><td style="text-align: right;">.636</td><td style="text-align: right;">6.4</td><td style="text-align: right;">9.9</td><td style="text-align: right;">.650</td><td style="text-align: right;">2.7</td><td style="text-align: right;">7.1</td><td style="text-align: right;">9.8</td><td style="text-align: right;">5.4</td><td style="text-align: right;">0.9</td><td style="text-align: right;">0.7</td><td style="text-align: right;">3.2</td><td style="text-align: right;">2.4</td></tr>
+      <tr><td>Joel Embiid</td><td style="text-align: right;">31</td><td>PHI</td><td>C</td><td style="text-align: right;">38</td><td style="text-align: right;">38</td><td style="text-align: right;">31.6</td><td style="text-align: right;">26.9</td><td style="text-align: right;">9.0</td><td style="text-align: right;">18.3</td><td style="text-align: right;">.489</td><td style="text-align: right;">1.4</td><td style="text-align: right;">4.2</td><td style="text-align: right;">.333</td><td style="text-align: right;">7.6</td><td style="text-align: right;">14.2</td><td style="text-align: right;">.535</td><td style="text-align: right;">.527</td><td style="text-align: right;">7.5</td><td style="text-align: right;">8.8</td><td style="text-align: right;">.854</td><td style="text-align: right;">2.0</td><td style="text-align: right;">5.7</td><td style="text-align: right;">7.7</td><td style="text-align: right;">3.9</td><td style="text-align: right;">0.6</td><td style="text-align: right;">1.2</td><td style="text-align: right;">2.9</td><td style="text-align: right;">2.2</td></tr>
+    </tbody>
+  </table>
+</div>
+
+
+<h2 class="post-header">Feature Engineering and Data preprocessing</h2>
+
+<p class="paragraph">Let's clean up the player data to produce the features we want to train on.</p>
+
+<p class="paragraph">I added a few columns:</p>
+
+<ul class="paragraph">
+  <li><code>is_mvp</code>: whether the player was the MVP that season.</li>
+  <li><code>rec_mvp_votes</code>: whether the player received MVP votes.</li>
+  <li><code>mvp_share</code>: the player's share of MVP votes, or 0 if he did not receive any.</li>
+</ul>
+
+<p class="paragraph">Before modeling, we must also address the imbalance in our dataset: significantly fewer players receive MVP votes than those who do not.</p>
+
+<p class="paragraph">Imbalanced data can cause a model to favour the majority group while failing to meaningfully predict the minority group. For instance, a fraud detection model could achieve 95% accuracy simply by predicting every transaction as non-fraudulent if only 5% of transactions are fraudulent.</p>
+
+<p class="paragraph">Similarly, our MVP model could achieve a low prediction error by consistently predicting an award share of 0, without effectively identifying MVP contenders. Addressing this imbalance may help the model better capture the relationship between player statistics and MVP voting outcomes.</p>
+
+<p class="paragraph">A natural way to clean imbalanced data is to filter out the players who have no chance of winning MVP. The majority of players fall into this category.</p>
+
+<h3 class="post-subheader">1. Players who played fewer than 25 minutes per game</h3>
+
+<p class="paragraph">To even have a chance at being MVP, you first have to be a main player on your team. Out of 739 player-season rows who received MVP votes from 1980 - 2026, only 3 have played fewer than 25 MPG, and they all played in the 1980s with close to 0 vote share.</p>
+
+<div class="table-responsive">
+  <table class="table table-bordered">
+    <thead>
+      <tr>
+        <th scope="col" style="text-align: left;">Season</th>
+        <th scope="col" style="text-align: left;">Player</th>
+        <th scope="col" style="text-align: left;">Team</th>
+        <th scope="col" style="text-align: right;">MP</th>
+        <th scope="col" style="text-align: right;">MVP share</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr>
+        <td style="text-align: left;">1981</td>
+        <td style="text-align: left;">George Johnson</td>
+        <td style="text-align: left;">IND</td>
+        <td style="text-align: right;">21.6</td>
+        <td style="text-align: right;">.004</td>
+      </tr>
+      <tr>
+        <td style="text-align: left;">1981</td>
+        <td style="text-align: left;">George Johnson<sup id="fnref-2"><a href="#fn-2">2</a></sup></td>
+        <td style="text-align: left;">SAS</td>
+        <td style="text-align: right;">23.6</td>
+        <td style="text-align: right;">.004</td>
+      </tr>
+      <tr>
+        <td style="text-align: left;">1983</td>
+        <td style="text-align: left;">Alton Lister</td>
+        <td style="text-align: left;">MIL</td>
+        <td style="text-align: right;">23.6</td>
+        <td style="text-align: right;">.007</td>
+      </tr>
+    </tbody>
+  </table>
+</div>
+
+<h3 class="post-subheader">2. Players whose <code>PPG + RPG + APG &lt; 20</code></h3>
+
+<p class="paragraph">Similar to playing time, all potential MVPs have some minimal level of production on the court. The the decision to perform a simple summation over the 3 main stat categories and the threshold of 20 is rather arbitrary, but it does produce pretty good results. There are only 9 outliers, none of which are in the modern era.</p>
+
+<div class="table-responsive">
+  <table class="table table-bordered">
+    <thead>
+      <tr>
+        <th scope="col" style="text-align: left;">Season</th>
+        <th scope="col" style="text-align: left;">Player</th>
+        <th scope="col" style="text-align: left;">Team</th>
+        <th scope="col" style="text-align: right;">PPG</th>
+        <th scope="col" style="text-align: right;">RPG</th>
+        <th scope="col" style="text-align: right;">APG</th>
+        <th scope="col" style="text-align: right;">Sum</th>
+        <th scope="col" style="text-align: right;">MVP share</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr>
+        <td style="text-align: left;">1981</td>
+        <td style="text-align: left;">George Johnson</td>
+        <td style="text-align: left;">IND</td>
+        <td style="text-align: right;">10.6</td>
+        <td style="text-align: right;">6.5</td>
+        <td style="text-align: right;">2.0</td>
+        <td style="text-align: right;">19.1</td>
+        <td style="text-align: right;">.004</td>
+      </tr>
+      <tr>
+        <td style="text-align: left;">1981</td>
+        <td style="text-align: left;">Michael Cooper</td>
+        <td style="text-align: left;">LAL</td>
+        <td style="text-align: right;">9.4</td>
+        <td style="text-align: right;">4.1</td>
+        <td style="text-align: right;">4.1</td>
+        <td style="text-align: right;">17.6</td>
+        <td style="text-align: right;">.004</td>
+      </tr>
+      <tr>
+        <td style="text-align: left;">1981</td>
+        <td style="text-align: left;">Caldwell Jones</td>
+        <td style="text-align: left;">PHI</td>
+        <td style="text-align: right;">7.2</td>
+        <td style="text-align: right;">10.0</td>
+        <td style="text-align: right;">1.5</td>
+        <td style="text-align: right;">18.7</td>
+        <td style="text-align: right;">.001</td>
+      </tr>
+      <tr>
+        <td style="text-align: left;">1981</td>
+        <td style="text-align: left;">George Johnson</td>
+        <td style="text-align: left;">SAS</td>
+        <td style="text-align: right;">5.0</td>
+        <td style="text-align: right;">7.3</td>
+        <td style="text-align: right;">1.1</td>
+        <td style="text-align: right;">13.4</td>
+        <td style="text-align: right;">.004</td>
+      </tr>
+      <tr>
+        <td style="text-align: left;">1982</td>
+        <td style="text-align: left;">Michael Cooper</td>
+        <td style="text-align: left;">LAL</td>
+        <td style="text-align: right;">11.9</td>
+        <td style="text-align: right;">3.5</td>
+        <td style="text-align: right;">3.0</td>
+        <td style="text-align: right;">18.4</td>
+        <td style="text-align: right;">.004</td>
+      </tr>
+      <tr>
+        <td style="text-align: left;">1983</td>
+        <td style="text-align: left;">Alton Lister</td>
+        <td style="text-align: left;">MIL</td>
+        <td style="text-align: right;">8.4</td>
+        <td style="text-align: right;">7.1</td>
+        <td style="text-align: right;">1.4</td>
+        <td style="text-align: right;">16.9</td>
+        <td style="text-align: right;">.007</td>
+      </tr>
+      <tr>
+        <td style="text-align: left;">1989</td>
+        <td style="text-align: left;">Mark Eaton</td>
+        <td style="text-align: left;">UTA</td>
+        <td style="text-align: right;">6.2</td>
+        <td style="text-align: right;">10.3</td>
+        <td style="text-align: right;">1.0</td>
+        <td style="text-align: right;">17.5</td>
+        <td style="text-align: right;">.004</td>
+      </tr>
+      <tr>
+        <td style="text-align: left;">1999</td>
+        <td style="text-align: left;">Rasheed Wallace</td>
+        <td style="text-align: left;">POR</td>
+        <td style="text-align: right;">12.8</td>
+        <td style="text-align: right;">4.9</td>
+        <td style="text-align: right;">1.2</td>
+        <td style="text-align: right;">18.9</td>
+        <td style="text-align: right;">.001</td>
+      </tr>
+      <tr>
+        <td style="text-align: left;">1999</td>
+        <td style="text-align: left;">Mark Jackson</td>
+        <td style="text-align: left;">IND</td>
+        <td style="text-align: right;">7.6</td>
+        <td style="text-align: right;">3.8</td>
+        <td style="text-align: right;">7.9</td>
+        <td style="text-align: right;">19.3</td>
+        <td style="text-align: right;">.001</td>
+      </tr>
+    </tbody>
+  </table>
+</div>
+
+<p class="paragraph">After applying these two filters, we have significantly increased the MVP-vote-recipient proportion from 3.6% at first to 15.6% now.</p>
+
+<h2 class="post-header">Models</h2>
+
+<p class="paragraph">For all models, we split the data into 3 sections:</p>
+
+<ol class="paragraph">
+  <li>Training: 1980 - 1989 (10 seasons)</li>
+  <li>Validation: 1990 - 2016 (17 seasons)</li>
+  <li>Testing: 2017 - 2026 (10 seasons)</li>
+</ol>
+
+<p class="paragraph">You will see later that the validation set is mainly for configuring hyperparameters. In simpler models with no hyperparameters, the validation predictions can also be treated as test predictions. For ease of comparison, we will just use the most recent 10 seasons as the test set for accuracy comparison across all models.</p>
+
+<p class="paragraph">We also have four accuracy metrics:</p>
+
+<div class="table-responsive">
+  <table class="table table-bordered">
+    <thead>
+      <tr>
+        <th scope="col" style="text-align: left;">Metric</th>
+        <th scope="col" style="text-align: left;">Definition</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr>
+        <td style="text-align: left;">Top-1 accuracy</td>
+        <td style="text-align: left;">Whether the actual MVP matches our predicted MVP.</td>
+      </tr>
+      <tr>
+        <td style="text-align: left;">Top-2 accuracy</td>
+        <td style="text-align: left;">Whether the actual MVP finished in the top two of our ranking.</td>
+      </tr>
+      <tr>
+        <td style="text-align: left;">Top-3 accuracy</td>
+        <td style="text-align: left;">Whether the actual MVP finished in the top three of our ranking.</td>
+      </tr>
+      <tr>
+        <td style="text-align: left;">Mean Reciprocal Rank (MRR)</td>
+        <td style="text-align: left;">The reciprocal of the actual MVP's predicted rank.</td>
+      </tr>
+    </tbody>
+  </table>
+</div>
+<p class="paragraph">MRR is especially useful here because the project's main goal is to identify
+the MVP, not merely to place the winner somewhere near the top. A first-place
+prediction receives a score of <code>1.0</code>, while second, third, and fourth place
+receive <code>0.5</code>, <code>0.33</code>, and <code>0.25</code>, respectively. This rewards getting the MVP
+exactly right and makes each additional drop in rank matter less than the one
+before it.</p>
+
+<p class="paragraph">Basketball Reference has its own MVP tracker. Across seasons 2017-2026, it achieved:</p>
+
+<div class="table-responsive">
+  <table class="table table-bordered">
+    <thead>
+      <tr>
+        <th scope="col" style="text-align: left;">Metric</th>
+        <th scope="col" style="text-align: right;">Result</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr>
+        <td style="text-align: left;">Top-1</td>
+        <td style="text-align: right;">6/10 (60.0%)</td>
+      </tr>
+      <tr>
+        <td style="text-align: left;">Top-2</td>
+        <td style="text-align: right;">9/10 (90.0%)</td>
+      </tr>
+      <tr>
+        <td style="text-align: left;">Top-3</td>
+        <td style="text-align: right;">9/10 (90.0%)</td>
+      </tr>
+      <tr>
+        <td style="text-align: left;">MRR</td>
+        <td style="text-align: right;">0.767</td>
+      </tr>
+    </tbody>
+  </table>
+</div>
+
+<p class="paragraph">With these predictions:</p>
+
+<div class="table-responsive">
+  <table class="table table-bordered">
+    <thead>
+      <tr>
+        <th scope="col" style="text-align: right;">Season</th>
+        <th scope="col" style="text-align: left;">Predicted MVP</th>
+        <th scope="col" style="text-align: left;">Actual MVP</th>
+        <th scope="col" style="text-align: right;">Actual MVP rank</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr>
+        <td style="text-align: right;">2016–17</td>
+        <td style="text-align: left;">James Harden</td>
+        <td style="text-align: left;">Russell Westbrook</td>
+        <td style="text-align: right;">6</td>
+      </tr>
+      <tr>
+        <td style="text-align: right;">2017–18</td>
+        <td style="text-align: left;">James Harden</td>
+        <td style="text-align: left;">James Harden</td>
+        <td style="text-align: right;">1</td>
+      </tr>
+      <tr>
+        <td style="text-align: right;">2018–19</td>
+        <td style="text-align: left;">Giannis Antetokounmpo</td>
+        <td style="text-align: left;">Giannis Antetokounmpo</td>
+        <td style="text-align: right;">1</td>
+      </tr>
+      <tr>
+        <td style="text-align: right;">2019–20</td>
+        <td style="text-align: left;">Giannis Antetokounmpo</td>
+        <td style="text-align: left;">Giannis Antetokounmpo</td>
+        <td style="text-align: right;">1</td>
+      </tr>
+      <tr>
+        <td style="text-align: right;">2020–21</td>
+        <td style="text-align: left;">Nikola Jokić</td>
+        <td style="text-align: left;">Nikola Jokić</td>
+        <td style="text-align: right;">1</td>
+      </tr>
+      <tr>
+        <td style="text-align: right;">2021–22</td>
+        <td style="text-align: left;">Nikola Jokić</td>
+        <td style="text-align: left;">Nikola Jokić</td>
+        <td style="text-align: right;">1</td>
+      </tr>
+      <tr>
+        <td style="text-align: right;">2022–23</td>
+        <td style="text-align: left;">Nikola Jokić</td>
+        <td style="text-align: left;">Joel Embiid</td>
+        <td style="text-align: right;">2</td>
+      </tr>
+      <tr>
+        <td style="text-align: right;">2023–24</td>
+        <td style="text-align: left;">Nikola Jokić</td>
+        <td style="text-align: left;">Nikola Jokić</td>
+        <td style="text-align: right;">1</td>
+      </tr>
+      <tr>
+        <td style="text-align: right;">2024–25</td>
+        <td style="text-align: left;">Nikola Jokić</td>
+        <td style="text-align: left;">Shai Gilgeous-Alexander</td>
+        <td style="text-align: right;">2</td>
+      </tr>
+      <tr>
+        <td style="text-align: right;">2025–26</td>
+        <td style="text-align: left;">Nikola Jokić</td>
+        <td style="text-align: left;">Shai Gilgeous-Alexander</td>
+        <td style="text-align: right;">2</td>
+      </tr>
+    </tbody>
+  </table>
+</div>
+
+<p class="paragraph">As you can see, their predictor is solid. With this in mind, here are the models I explored, in rough chronological order and increasing complexity. Let's see if I can surpass Basketball Reference. To avoid this piece being too long, I have omitted the detailed year-by-year results and placed them in a separate page <a href="appendix_stats.html" target="_blank" rel="noopener noreferrer">here</a>.</p>
+
+<h2 class="post-header">V1a: Linear regression</h2>
+
+<p class="paragraph">This is a standard run using scikit-learn's native <code>LinearRegression()</code> with default arguments. No gradient descent is required since linear regression has a closed-form solution.</p>
+
+<div class="table-responsive model-spec">
+  <table class="table table-bordered">
+    <tbody>
+      <tr><th scope="row">Model</th><td>ordinary least-squares <code>LinearRegression</code></td></tr>
+      <tr><th scope="row">Input</th><td>basic per-game stats</td></tr>
+      <tr><th scope="row">Output</th><td>predicted <code>mvp_share</code>, clipped to <code>[0, 1]</code>; players are ranked by this score within each season</td></tr>
+      <tr><th scope="row">Training objective</th><td>mean squared error (MSE)</td></tr>
+      <tr><th scope="row">Validation</th><td>expanding-window walk-forward validation</td></tr>
+    </tbody>
+  </table>
+</div>
+
+<h3 class="post-subheader">Validation procedure</h3>
+
+<p class="paragraph">We use expanding-window walk-forward validation with an initial training window of 10 seasons. The first 10 chronological seasons (1980–1989) are used only for initial training; evaluation starts in 1990. No future season is used to predict an earlier season.</p>
+
+<p class="paragraph">For each subsequent season:</p>
+
+<ol class="paragraph">
+  <li>Train on every season before the validation season.</li>
+  <li>Fit a new <code>LinearRegression</code> model using that expanding training window.</li>
+  <li>Predict vote shares for the next season only.</li>
+  <li>Clip predictions to the valid vote-share range <code>[0, 1]</code>.</li>
+  <li>Calculate validation MSE for that season.</li>
+  <li>Rank the validation players by predicted vote share.</li>
+  <li>Compare the predicted and actual top five players.</li>
+  <li>Add the validated season to the training window before predicting the next season.</li>
+</ol>
+
+<h3 class="post-subheader">Results</h3>
+
+<p class="paragraph">For the most recent 10 seasons (2017–2026):</p>
+
+<div class="table-responsive">
+  <table class="table table-bordered">
+    <thead>
+      <tr>
+        <th scope="col" style="text-align: left;">Metric</th>
+        <th scope="col" style="text-align: right;">Result</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr>
+        <td style="text-align: left;">Top-1</td>
+        <td style="text-align: right;">30.00% (3/10)</td>
+      </tr>
+      <tr>
+        <td style="text-align: left;">Top-2</td>
+        <td style="text-align: right;">60.00% (6/10)</td>
+      </tr>
+      <tr>
+        <td style="text-align: left;">Top-3</td>
+        <td style="text-align: right;">100.00% (10/10)</td>
+      </tr>
+      <tr>
+        <td style="text-align: left;">MRR</td>
+        <td style="text-align: right;">0.5833</td>
+      </tr>
+    </tbody>
+  </table>
+</div>
+
+<p class="paragraph">This model isn't great, but it's a solid start.</p>
+
+<h2 class="post-header">V1b: Better linear regression</h2>
+
+<p class="paragraph">A big part of the voting is team-record. Winning is rewarded substantially, because how can you be a valuable player but your team loses all the time? This metric isn't really captured in individual statistics. Hence, I added a new feature, <code>team_rank_reciprocal</code>, which is just 1 / the player's team rank in the conference. The rest of the model remains unchanged.</p>
+
+<div class="table-responsive model-spec">
+  <table class="table table-bordered">
+    <tbody>
+      <tr><th scope="row">Model</th><td>ordinary least-squares <code>LinearRegression</code></td></tr>
+      <tr><th scope="row">Input</th><td>V1a's features + <code>team_rank_reciprocal = 1 / team_rank</code></td></tr>
+      <tr><th scope="row">Output</th><td>predicted <code>mvp_share</code> for each player, used to rank players within a season</td></tr>
+      <tr><th scope="row">Training objective</th><td>mean squared error (MSE)</td></tr>
+      <tr><th scope="row">Validation</th><td>expanding-window walk-forward validation</td></tr>
+    </tbody>
+  </table>
+</div>
+
+<p class="paragraph">We get these results:</p>
+<div class="table-responsive">
+  <table class="table table-bordered">
+    <thead>
+      <tr>
+        <th scope="col" style="text-align: left;">Metric</th>
+        <th scope="col" style="text-align: right;">Result</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr>
+        <td style="text-align: left;">Top-1</td>
+        <td style="text-align: right;">50.00% (5/10)</td>
+      </tr>
+      <tr>
+        <td style="text-align: left;">Top-2</td>
+        <td style="text-align: right;">60.00% (6/10)</td>
+      </tr>
+      <tr>
+        <td style="text-align: left;">Top-3</td>
+        <td style="text-align: right;">80.00% (8/10)</td>
+      </tr>
+      <tr>
+        <td style="text-align: left;">MRR</td>
+        <td style="text-align: right;">0.6583</td>
+      </tr>
+    </tbody>
+  </table>
+</div>
+
+<p class="paragraph">A significant improvement over V1a!</p>
+
+<h3 class="post-subheader">Interlude I: The rolling-window experiment</h3>
+<p class="paragraph">A rolling window may be more appropriate when the relationship between player
+statistics and MVP voting changes over time. The NBA has evolved substantially
+in its pace, shot selection, rules, and strategic priorities, so older seasons
+may not describe the current voting environment as well as recent seasons do.
+Using only the latest ten seasons allows the model to adapt to these changes,
+although it also discards data and can make estimates more variable.
+</p>
+<p class="paragraph">The same V1b feature set was tested with a fixed rolling window — each validation season used only the previous 10 seasons. Here are the results:</p>
+
+<div class="table-responsive">
+  <table class="table table-bordered">
+    <thead>
+      <tr>
+        <th scope="col" style="text-align: left;">Metric</th>
+        <th scope="col" style="text-align: right;">Result</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr>
+        <td style="text-align: left;">Top-1</td>
+        <td style="text-align: right;">30.00% (3/10)</td>
+      </tr>
+      <tr>
+        <td style="text-align: left;">Top-2</td>
+        <td style="text-align: right;">50.00% (5/10)</td>
+      </tr>
+      <tr>
+        <td style="text-align: left;">Top-3</td>
+        <td style="text-align: right;">70.00% (7/10)</td>
+      </tr>
+      <tr>
+        <td style="text-align: left;">MRR</td>
+        <td style="text-align: right;">0.5283</td>
+      </tr>
+    </tbody>
+  </table>
+</div>
+
+<div class="table-responsive">
+  <table class="table table-bordered">
+    <thead>
+      <tr>
+        <th scope="col" style="text-align: left;">Training strategy</th>
+        <th scope="col" style="text-align: right;">Average MSE</th>
+        <th scope="col" style="text-align: right;">MVP accuracy</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr>
+        <td style="text-align: left;">Expanding window</td>
+        <td style="text-align: right;">0.009805</td>
+        <td style="text-align: right;">67.57%</td>
+      </tr>
+      <tr>
+        <td style="text-align: left;">Rolling window</td>
+        <td style="text-align: right;">0.009809</td>
+        <td style="text-align: right;">59.46%</td>
+      </tr>
+    </tbody>
+  </table>
+</div>
+
+<p class="paragraph">The MVP accuracy above is an average over 27 seasons (1990 - 2026), since we don't need a validation window. It is surprising that the rolling window performed worse because it was intended to adapt to NBA era changes. In this dataset, discarding older observations appears to remove useful signal without improving generalisation enough to compensate.</p>
+
+<p class="paragraph">So we go back to the expanding window for now.</p>
+
+<h2 class="post-header">V2: Random forest regression</h2>
+
+<p class="paragraph">After evaluating linear regression, I used random forest regression to capture relationships that may not be purely linear or additive. The player statistics are highly correlated and may interact in ways that ordinary least-squares regression cannot represent effectively. Random forests can model nonlinear effects and feature interactions without requiring a predefined functional form, making them a reasonable next model for predicting MVP vote share.</p>
+
+<p class="paragraph">I use scikit-learn's native <code>RandomForestRegressor</code>. Each tree uses squared-error criterion (<code>criterion="squared_error"</code>). Hyperparameters are selected separately by the highest mean reciprocal rank (MRR) averaged over the validation seasons.</p>
+
+<p class="paragraph">Here I realised another optimisation. The percentage columns (<code>FG%</code>, <code>3P%</code>, <code>2P%</code>, <code>eFG%</code>, <code>FT%</code>) can be removed because they are derived from made shots and attempts. <code>2P</code> and <code>2PA</code> are also removed because they are derivable from <code>FG</code>/<code>FGA</code> and <code>3P</code>/<code>3PA</code>.</p>
+
+<h3 class="post-subheader">Validation</h3>
+
+<p class="paragraph">For every configuration and every validation season, the forest is fit on all earlier seasons only. The configuration with the highest average MRR is selected.</p>
+
+<p class="paragraph">The 45 configurations are the Cartesian product of these parameter values:</p>
+
+<div class="table-responsive">
+  <table class="table table-bordered">
+    <thead>
+      <tr>
+        <th scope="col" style="text-align: left;">Parameter</th>
+        <th scope="col" style="text-align: left;">Values</th>
+        <th scope="col" style="text-align: left;">Description</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr>
+        <td style="text-align: left;"><code>max_depth</code></td>
+        <td style="text-align: left;">3, 5, 7, 10, <code>None</code></td>
+        <td style="text-align: left;">The maximum depth of each decision tree.</td>
+      </tr>
+      <tr>
+        <td style="text-align: left;"><code>max_features</code></td>
+        <td style="text-align: left;">0.5, 0.75, 1.0</td>
+        <td style="text-align: left;">Controls how many input features the random forest considers when looking for each tree split.</td>
+      </tr>
+      <tr>
+        <td style="text-align: left;"><code>min_samples_leaf</code></td>
+        <td style="text-align: left;">1, 5, 10</td>
+        <td style="text-align: left;">The minimum number of samples each leaf node must have.</td>
+      </tr>
+    </tbody>
+  </table>
+</div>
+
+<div class="table-responsive model-spec">
+  <table class="table table-bordered">
+    <tbody>
+      <tr><th scope="row">Model</th><td><code>RandomForestRegressor</code> with 200 trees and squared-error splits</td></tr>
+      <tr><th scope="row">Input</th><td>V2's features with derived shooting percentages excluded</td></tr>
+      <tr><th scope="row">Output</th><td>predicted <code>mvp_share</code> for each player, used to rank players within a season</td></tr>
+      <tr><th scope="row">Training objective</th><td>minimize squared error in each forest; choose the hyperparameter configuration by average season-level MRR on the validation window</td></tr>
+      <tr><th scope="row">Validation</th><td>expanding-window walk-forward validation</td></tr>
+    </tbody>
+  </table>
+</div>
+
+<p class="paragraph">Here are the results:</p>
+
+<div class="table-responsive">
+  <table class="table table-bordered">
+    <thead>
+      <tr>
+        <th scope="col" style="text-align: left;">Metric</th>
+        <th scope="col" style="text-align: right;">Result</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr>
+        <td style="text-align: left;">Top-1</td>
+        <td style="text-align: right;">50.00% (5/10)</td>
+      </tr>
+      <tr>
+        <td style="text-align: left;">Top-2</td>
+        <td style="text-align: right;">80.00% (8/10)</td>
+      </tr>
+      <tr>
+        <td style="text-align: left;">Top-3</td>
+        <td style="text-align: right;">90.00% (9/10)</td>
+      </tr>
+      <tr>
+        <td style="text-align: left;">MRR</td>
+        <td style="text-align: right;">0.7000</td>
+      </tr>
+    </tbody>
+  </table>
+</div>
+
+<p class="paragraph">We didn't improve in Top-1 accuracy, but we did get more predictions into the Top-2 and Top-3.</p>
+
+<h2 class="post-header">V3: Gradient-boosted regression</h2>
+
+<p class="paragraph">Now, I considered gradient-boosted regression to build a more sequential and adaptive ensemble. Random forests train independent trees and average their predictions, whereas gradient boosting adds trees iteratively, with each new tree focusing on correcting the previous model’s errors. This can produce a more precise model for complex nonlinear relationships and interactions in player statistics, while still avoiding the strict linearity assumptions of ordinary least squares.</p>
+
+<p class="paragraph">V3 predicts each player's MVP vote share with scikit-learn's <code>GradientBoostingRegressor</code>. There are 108 configurations to search:</p>
+
+<div class="table-responsive">
+  <table class="table table-bordered">
+    <thead>
+      <tr>
+        <th scope="col" style="text-align: left;">Parameter</th>
+        <th scope="col" style="text-align: left;">Values</th>
+        <th scope="col" style="text-align: left;">Description</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr>
+        <td style="text-align: left;"><code>n_estimators</code></td>
+        <td style="text-align: left;">100, 300, 500</td>
+        <td style="text-align: left;">The number of boosting stages, or trees, in the ensemble.</td>
+      </tr>
+      <tr>
+        <td style="text-align: left;"><code>learning_rate</code></td>
+        <td style="text-align: left;">0.01, 0.05, 0.1</td>
+        <td style="text-align: left;">Scales each tree's contribution to the model; smaller values generally require more trees.</td>
+      </tr>
+      <tr>
+        <td style="text-align: left;"><code>max_depth</code></td>
+        <td style="text-align: left;">1, 2, 3, 5</td>
+        <td style="text-align: left;">The maximum depth of each individual regression tree.</td>
+      </tr>
+      <tr>
+        <td style="text-align: left;"><code>min_samples_leaf</code></td>
+        <td style="text-align: left;">1, 5, 10</td>
+        <td style="text-align: left;">The minimum number of samples required in each leaf node.</td>
+      </tr>
+    </tbody>
+  </table>
+</div>
+
+<div class="table-responsive model-spec">
+  <table class="table table-bordered">
+    <tbody>
+      <tr><th scope="row">Model</th><td><code>GradientBoostingRegressor</code> with squared-error loss</td></tr>
+      <tr><th scope="row">Input</th><td>the same cleaned V2 player-season population and 21-feature input set, including <code>team_rank</code> and <code>PTS_TRB_AST</code>, with MVP outcomes excluded from the features</td></tr>
+      <tr><th scope="row">Output</th><td>predicted <code>mvp_share</code> score for each player, used to rank players within a season</td></tr>
+      <tr><th scope="row">Training objective</th><td>minimize squared error through sequential boosted-tree fitting; choose hyperparameters by average season-level MRR on validation data</td></tr>
+      <tr><th scope="row">Validation</th><td>expanding-window walk-forward validation</td></tr>
+    </tbody>
+  </table>
+</div>
+
+<p class="paragraph">The best configuration after validation is:</p>
+
+<pre><code class="language-text">n_estimators=300, learning_rate=0.1, max_depth=5, min_samples_leaf=10</code></pre>
+
+<p class="paragraph">And here are its results:</p>
+
+<div class="table-responsive">
+  <table class="table table-bordered">
+    <thead>
+      <tr>
+        <th scope="col" style="text-align: left;">Split</th>
+        <th scope="col" style="text-align: right;">MRR</th>
+        <th scope="col" style="text-align: right;">MSE</th>
+        <th scope="col" style="text-align: right;">MVP accuracy</th>
+        <th scope="col" style="text-align: right;">Top-3 accuracy</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr>
+        <td style="text-align: left;">Validation (1990–2016)</td>
+        <td style="text-align: right;">0.8452</td>
+        <td style="text-align: right;">0.005377</td>
+        <td style="text-align: right;">77.78%</td>
+        <td style="text-align: right;">88.89%</td>
+      </tr>
+      <tr>
+        <td style="text-align: left;">Test (2017–2026)</td>
+        <td style="text-align: right;">0.7950</td>
+        <td style="text-align: right;">0.006658</td>
+        <td style="text-align: right;">70.00%</td>
+        <td style="text-align: right;">80.00%</td>
+      </tr>
+    </tbody>
+  </table>
+</div>
+
+<div class="table-responsive">
+  <table class="table table-bordered">
+    <thead>
+      <tr>
+        <th scope="col" style="text-align: left;">Metric</th>
+        <th scope="col" style="text-align: right;">Result</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr>
+        <td style="text-align: left;">Top-1</td>
+        <td style="text-align: right;">70.00% (7/10)</td>
+      </tr>
+      <tr>
+        <td style="text-align: left;">Top-2</td>
+        <td style="text-align: right;">80.00% (8/10)</td>
+      </tr>
+      <tr>
+        <td style="text-align: left;">Top-3</td>
+        <td style="text-align: right;">80.00% (8/10)</td>
+      </tr>
+      <tr>
+        <td style="text-align: left;">MRR</td>
+        <td style="text-align: right;">0.7950</td>
+      </tr>
+    </tbody>
+  </table>
+</div>
+
+<p class="paragraph">This is significantly better than anything we've seen so far. Nice!</p>
+
+<h3 class="post-subheader">Interlude II: The "Steve Nash" Experiment</h3>
+
+<p class="paragraph">You might have noticed a significant outlier that keeps occurring in our validation set — Steve Nash, who won MVP in 2005 and 2006.</p>
+
+<div class="table-responsive">
+  <table class="table table-bordered">
+    <thead>
+      <tr>
+        <th scope="col" style="text-align: left;">Model</th>
+        <th scope="col" style="text-align: right;">2005 Nash rank</th>
+        <th scope="col" style="text-align: right;">2006 Nash rank</th>
+        <th scope="col" style="text-align: right;">2007 Nash rank</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr>
+        <td style="text-align: left;">V1a</td>
+        <td style="text-align: right;">30th</td>
+        <td style="text-align: right;">18th</td>
+        <td style="text-align: right;">13th</td>
+      </tr>
+      <tr>
+        <td style="text-align: left;">V1b</td>
+        <td style="text-align: right;">11th</td>
+        <td style="text-align: right;">26th</td>
+        <td style="text-align: right;">14th</td>
+      </tr>
+      <tr>
+        <td style="text-align: left;">V2 Random Forest</td>
+        <td style="text-align: right;">14th</td>
+        <td style="text-align: right;">6th</td>
+        <td style="text-align: right;">1st</td>
+      </tr>
+      <tr>
+        <td style="text-align: left;">V3 Gradient Boosting</td>
+        <td style="text-align: right;">14th</td>
+        <td style="text-align: right;">6th</td>
+        <td style="text-align: right;">1st</td>
+      </tr>
+    </tbody>
+  </table>
+</div>
+
+<p class="paragraph">A few observations:</p>
+
+<ul class="paragraph">
+  <li>In both Nash's MVP seasons (2005 and 2006), he was predicted very low.</li>
+  <li>Interestingly, in the year Nash didn't win it (2007), both the Random Forest and Gradient Boost model predicted him as the winner.</li>
+</ul>
+
+<p class="paragraph">There is a possibility that Nash's unique MVP seasons may be skewing the model in some way, affecting subsequent predictions. As an experiment, the same selected configuration was retrained after removing the 2005 and 2006 seasons, when Steve Nash won the MVP. The expanding-window procedure was unchanged: each season was predicted using only the remaining earlier seasons. The 2017–2026 test seasons were unchanged.</p>
+
+<div class="table-responsive">
+  <table class="table table-bordered">
+    <thead>
+      <tr>
+        <th scope="col" style="text-align: left;">Dataset</th>
+        <th scope="col" style="text-align: right;">MRR</th>
+        <th scope="col" style="text-align: right;">MSE</th>
+        <th scope="col" style="text-align: right;">MVP accuracy</th>
+        <th scope="col" style="text-align: right;">Top-3 accuracy</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr>
+        <td style="text-align: left;">Full data</td>
+        <td style="text-align: right;">0.7950</td>
+        <td style="text-align: right;">0.006714</td>
+        <td style="text-align: right;">70.00%</td>
+        <td style="text-align: right;">80.00%</td>
+      </tr>
+      <tr>
+        <td style="text-align: left;">Excluding 2005–2006</td>
+        <td style="text-align: right;"><strong>0.8083</strong></td>
+        <td style="text-align: right;"><strong>0.006464</strong></td>
+        <td style="text-align: right;">70.00%</td>
+        <td style="text-align: right;"><strong>90.00%</strong></td>
+      </tr>
+    </tbody>
+  </table>
+</div>
+
+<div class="table-responsive">
+  <table class="table table-bordered">
+    <thead>
+      <tr>
+        <th scope="col" style="text-align: left;">Metric</th>
+        <th scope="col" style="text-align: right;">Result</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr>
+        <td style="text-align: left;">Top-1</td>
+        <td style="text-align: right;">70.00% (7/10)</td>
+      </tr>
+      <tr>
+        <td style="text-align: left;">Top-2</td>
+        <td style="text-align: right;">80.00% (8/10)</td>
+      </tr>
+      <tr>
+        <td style="text-align: left;">Top-3</td>
+        <td style="text-align: right;">90.00% (9/10) — a slight increase</td>
+      </tr>
+      <tr>
+        <td style="text-align: left;">MRR</td>
+        <td style="text-align: right;">0.8083 — a slight increase</td>
+      </tr>
+    </tbody>
+  </table>
+</div>
+
+<p class="paragraph">So yes, our initial hypothesis was correct!</p>
+
+<h2 class="post-header">V4: Learning-to-Rank</h2>
+
+<p class="paragraph">Our previous regression models predict MVP vote shares by minimising prediction error. However, accurately estimating vote shares may not necessarily translate into correctly identifying the MVP. Learning to Rank (LTR) addresses this mismatch by directly optimising the relative ordering of players rather than their individual vote shares.</p>
+
+<p class="paragraph">For V4, we use LambdaMART, which combines LambdaRank with Multiple Additive Regression Trees (MART). Unlike conventional gradient boosting, LambdaMART uses pairwise gradients weighted by their impact on ranking quality, prioritising corrections near the top of the leaderboard. Each NBA season is treated as a separate ranking group, ensuring that players are compared only against their contemporaries. The model outputs ranking scores rather than vote shares, aligning its training objective more closely with our primary evaluation metrics: MRR and MVP prediction accuracy.</p>
+
+<p class="paragraph"><a href="https://tullie.ai/blog/lambdamart-explained-the-workhorse-of-learning-to-rank" target="_blank" rel="noopener noreferrer">This article</a> provides a good explanation of LambdaMART.</p>
+
+<p class="paragraph">V4 treats all eligible players from one season as a single ranking group. LightGBM's <code>LGBMRanker</code> uses the <code>lambdarank</code> objective to learn a shared scoring function from within-season comparisons. Scores are used only to rank players; they are not vote-share estimates or probabilities.</p>
+
+<div class="table-responsive model-spec">
+  <table class="table table-bordered">
+    <tbody>
+      <tr><th scope="row">Model</th><td>LightGBM <code>LGBMRanker</code> using the LambdaMART <code>lambdarank</code> objective, with one ranking group per season</td></tr>
+      <tr><th scope="row">Input</th><td>same feature set as V2, each season's rows are passed as one ranking group</td></tr>
+      <tr><th scope="row">Output</th><td>ranking scores for players within each season, which is used to rank the players</td></tr>
+      <tr><th scope="row">Training objective</th><td>optimize LambdaRank ranking loss using one of three relevance schemes: binary, graded, or winner-weighted graded labels</td></tr>
+      <tr><th scope="row">Validation</th><td>expanding-window validation with MRR, top-1/top-3 accuracy, and NDCG@3 reported each season</td></tr>
+    </tbody>
+  </table>
+</div>
+
+<p class="paragraph">For this model, we define 3 relevance label schemes.</p>
+
+<div class="table-responsive">
+  <table class="table table-bordered">
+    <thead>
+      <tr>
+        <th scope="col" style="text-align: left;">Experiment</th>
+        <th scope="col" style="text-align: left;">Relevance labels</th>
+        <th scope="col" style="text-align: left;">LambdaRank gain</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr>
+        <td style="text-align: left;"><code>binary</code></td>
+        <td style="text-align: left;">MVP = 1, everyone else = 0</td>
+        <td style="text-align: left;"><code>[0, 1]</code></td>
+      </tr>
+      <tr>
+        <td style="text-align: left;"><code>graded</code></td>
+        <td style="text-align: left;">MVP / other top-three vote recipients / other vote recipients / no votes = 3 / 2 / 1 / 0</td>
+        <td style="text-align: left;"><code>[0, 1, 3, 7]</code></td>
+      </tr>
+      <tr>
+        <td style="text-align: left;"><code>winner_weighted</code></td>
+        <td style="text-align: left;">Same labels as <code>graded</code></td>
+        <td style="text-align: left;"><code>[0, 1, 3, 12]</code></td>
+      </tr>
+    </tbody>
+  </table>
+</div>
+
+<p class="paragraph">The winner-weighted experiment gives the actual MVP a larger gain while keeping the relevance labels comparable to the graded experiment.</p>
+
+<p class="paragraph">We tested 72 configurations for each of the graded and winner-weighted label schemes:</p>
+
+<div class="table-responsive">
+  <table class="table table-bordered">
+    <thead>
+      <tr>
+        <th scope="col" style="text-align: left;">Parameter</th>
+        <th scope="col" style="text-align: left;">Values</th>
+        <th scope="col" style="text-align: left;">Description</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr>
+        <td style="text-align: left;"><code>n_estimators</code></td>
+        <td style="text-align: left;">25, 50, 100</td>
+        <td style="text-align: left;">The number of boosting trees in the ensemble.</td>
+      </tr>
+      <tr>
+        <td style="text-align: left;"><code>num_leaves</code></td>
+        <td style="text-align: left;">3, 5</td>
+        <td style="text-align: left;">The maximum number of leaves per tree.</td>
+      </tr>
+      <tr>
+        <td style="text-align: left;"><code>max_depth</code></td>
+        <td style="text-align: left;">2, 3</td>
+        <td style="text-align: left;">The maximum depth of each tree.</td>
+      </tr>
+      <tr>
+        <td style="text-align: left;"><code>min_child_samples</code></td>
+        <td style="text-align: left;">30, 50</td>
+        <td style="text-align: left;">The minimum number of samples required in a leaf.</td>
+      </tr>
+      <tr>
+        <td style="text-align: left;"><code>reg_lambda</code></td>
+        <td style="text-align: left;">1, 5, 10</td>
+        <td style="text-align: left;">The L2 regularization strength applied to leaf weights.</td>
+      </tr>
+    </tbody>
+  </table>
+</div>
+
+<p class="paragraph">Here are the best configuration's results:</p>
+
+<div class="table-responsive">
+  <table class="table table-bordered">
+    <thead>
+      <tr>
+        <th scope="col" style="text-align: left;">Split</th>
+        <th scope="col" style="text-align: left;">Experiment</th>
+        <th scope="col" style="text-align: left;">Selected configuration</th>
+        <th scope="col" style="text-align: right;">MRR</th>
+        <th scope="col" style="text-align: right;">MVP accuracy</th>
+        <th scope="col" style="text-align: right;">Top-3 accuracy</th>
+        <th scope="col" style="text-align: right;">NDCG@3</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr>
+        <td style="text-align: left;">Validation</td>
+        <td style="text-align: left;"><code>graded</code></td>
+        <td style="text-align: left;">100 trees, 5 leaves, depth 3, min child 50, lambda 10</td>
+        <td style="text-align: right;">0.8516</td>
+        <td style="text-align: right;">77.78%</td>
+        <td style="text-align: right;">92.59%</td>
+        <td style="text-align: right;">0.8440</td>
+      </tr>
+      <tr>
+        <td style="text-align: left;">Test</td>
+        <td style="text-align: left;"><code>graded</code></td>
+        <td style="text-align: left;">same</td>
+        <td style="text-align: right;">0.5450</td>
+        <td style="text-align: right;">30.00%</td>
+        <td style="text-align: right;">70.00%</td>
+        <td style="text-align: right;">0.6561</td>
+      </tr>
+      <tr>
+        <td style="text-align: left;">Validation</td>
+        <td style="text-align: left;"><code>winner_weighted</code></td>
+        <td style="text-align: left;">100 trees, 5 leaves, depth 2, min child 50, lambda 1</td>
+        <td style="text-align: right;">0.8577</td>
+        <td style="text-align: right;">77.78%</td>
+        <td style="text-align: right;">92.59%</td>
+        <td style="text-align: right;">0.8521</td>
+      </tr>
+      <tr>
+        <td style="text-align: left;">Test</td>
+        <td style="text-align: left;"><code>winner_weighted</code></td>
+        <td style="text-align: left;">same</td>
+        <td style="text-align: right;">0.6417</td>
+        <td style="text-align: right;">40.00%</td>
+        <td style="text-align: right;">80.00%</td>
+        <td style="text-align: right;">0.7432</td>
+      </tr>
+    </tbody>
+  </table>
+</div>
+
+<p class="paragraph">As you can see, LTR improved the validation results but not the testing results. Our earlier regression models still remain stronger on 2017–2026, so these results are evidence of validation-window overfitting. This may be because the data contains one MVP competition per season, so there are only a few dozen independent ranking groups. Regression models can still learn from thousands of player-season rows, but LTR's effective sample of competitions remains small.</p>
+
+<h2 class="post-header">V5++: Advanced Stats</h2>
+
+<p class="paragraph">I didn't originally put in advanced stats into my training data just to see how well I could do with basic in-game averages. After trying out several models, the last big move I could make was seeing how adding advanced stats data could further improve the predictive power.</p>
+
+<p class="paragraph">I tested a few different configurations of advanced stats. Define a set of core advanced stats:</p>
+
+<pre><code class="language-text">PER, WS, WS/48, BPM, VORP, TS%, USG%</code></pre>
+
+<p class="paragraph">And then all the advanced stats:</p>
+
+<pre><code class="language-text">PER, WS, WS/48, BPM, VORP, OWS, DWS, OBPM, DBPM,
+TS%, USG%, TOV%, 3PAr, FTr, AST%, TRB%, ORB%, DRB%, STL%, BLK%</code></pre>
+
+<p class="paragraph">I also tried a data set with the advanced stats only. In all we have 4 datasets:</p>
+
+<div class="table-responsive">
+  <table class="table table-bordered">
+    <thead>
+      <tr>
+        <th scope="col" style="text-align: left;">Data set</th>
+        <th scope="col" style="text-align: left;">Features</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr>
+        <td style="text-align: left;">A</td>
+        <td style="text-align: left;">Basic stats (control)</td>
+      </tr>
+      <tr>
+        <td style="text-align: left;">B</td>
+        <td style="text-align: left;">Basic stats + core advanced stats</td>
+      </tr>
+      <tr>
+        <td style="text-align: left;">C</td>
+        <td style="text-align: left;">Basic stats + all advanced stats</td>
+      </tr>
+      <tr>
+        <td style="text-align: left;">D</td>
+        <td style="text-align: left;">All advanced stats</td>
+      </tr>
+    </tbody>
+  </table>
+</div>
+
+
+
+<p class="paragraph">V5++ is a feature-expansion benchmark rather than a new model family. I re-ran V1a, V1b, V2, and V3 with the new feature sets. Each model used its established settings on A, B, C, and D. Out of the four, Dataset B was the best and improved test MRR for all four models:</p>
+
+<div class="table-responsive">
+  <table class="table table-bordered">
+    <thead>
+      <tr>
+        <th scope="col" style="text-align: left;">Model</th>
+        <th scope="col" style="text-align: right;">A test MRR</th>
+        <th scope="col" style="text-align: right;">B test MRR</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr>
+        <td style="text-align: left;">V1a</td>
+        <td style="text-align: right;">0.5833</td>
+        <td style="text-align: right;">0.7500</td>
+      </tr>
+      <tr>
+        <td style="text-align: left;">V1b</td>
+        <td style="text-align: right;">0.6583</td>
+        <td style="text-align: right;">0.8333</td>
+      </tr>
+      <tr>
+        <td style="text-align: left;">V2</td>
+        <td style="text-align: right;">0.7000</td>
+        <td style="text-align: right;">0.8700</td>
+      </tr>
+      <tr>
+        <td style="text-align: left;">V3</td>
+        <td style="text-align: right;">0.7950</td>
+        <td style="text-align: right;">0.8667</td>
+      </tr>
+    </tbody>
+  </table>
+</div>
+
+<p class="paragraph">Here are the metrics of our best model (V2):</p>
+
+<div class="table-responsive">
+  <table class="table table-bordered">
+    <thead>
+      <tr>
+        <th scope="col" style="text-align: left;">Metric</th>
+        <th scope="col" style="text-align: right;">Result</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr>
+        <td style="text-align: left;">Top-1</td>
+        <td style="text-align: right;">80.00% (8/10)</td>
+      </tr>
+      <tr>
+        <td style="text-align: left;">Top-2</td>
+        <td style="text-align: right;">90.00% (9/10)</td>
+      </tr>
+      <tr>
+        <td style="text-align: left;">Top-3</td>
+        <td style="text-align: right;">90.00% (9/10)</td>
+      </tr>
+      <tr>
+        <td style="text-align: left;">MRR</td>
+        <td style="text-align: right;">0.8700</td>
+      </tr>
+    </tbody>
+  </table>
+</div>
+
+<p class="paragraph">That is really good!</p>
+
+<h2 class="post-header">Summary</h2>
+
+<p class="paragraph">Each number represents the actual MVP's predicted finish.</p>
+
+<div class="table-responsive">
+  <table class="table table-bordered">
+    <thead>
+      <tr>
+        <th scope="col" style="text-align: right;">Season</th>
+        <th scope="col" style="text-align: right;">V1a</th>
+        <th scope="col" style="text-align: right;">V1b</th>
+        <th scope="col" style="text-align: right;">V2</th>
+        <th scope="col" style="text-align: right;">V3</th>
+        <th scope="col" style="text-align: right;">V4</th>
+        <th scope="col" style="text-align: right;">V5++</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr>
+        <td style="text-align: right;">2017</td>
+        <td style="text-align: right;">3</td>
+        <td style="text-align: right;">6</td>
+        <td style="text-align: right;">6</td>
+        <td style="text-align: right;">5</td>
+        <td style="text-align: right;">3</td>
+        <td style="text-align: right;">5</td>
+      </tr>
+      <tr>
+        <td style="text-align: right;">2018</td>
+        <td style="text-align: right;">2</td>
+        <td style="text-align: right;">1</td>
+        <td style="text-align: right;">1</td>
+        <td style="text-align: right;">1</td>
+        <td style="text-align: right;">1</td>
+        <td style="text-align: right;">1</td>
+      </tr>
+      <tr>
+        <td style="text-align: right;">2019</td>
+        <td style="text-align: right;">2</td>
+        <td style="text-align: right;">1</td>
+        <td style="text-align: right;">1</td>
+        <td style="text-align: right;">1</td>
+        <td style="text-align: right;">2</td>
+        <td style="text-align: right;">1</td>
+      </tr>
+      <tr>
+        <td style="text-align: right;">2020</td>
+        <td style="text-align: right;">1</td>
+        <td style="text-align: right;">1</td>
+        <td style="text-align: right;">1</td>
+        <td style="text-align: right;">1</td>
+        <td style="text-align: right;">1</td>
+        <td style="text-align: right;">1</td>
+      </tr>
+      <tr>
+        <td style="text-align: right;">2021</td>
+        <td style="text-align: right;">3</td>
+        <td style="text-align: right;">3</td>
+        <td style="text-align: right;">2</td>
+        <td style="text-align: right;">2</td>
+        <td style="text-align: right;">2</td>
+        <td style="text-align: right;">1</td>
+      </tr>
+      <tr>
+        <td style="text-align: right;">2022</td>
+        <td style="text-align: right;">1</td>
+        <td style="text-align: right;">2</td>
+        <td style="text-align: right;">2</td>
+        <td style="text-align: right;">1</td>
+        <td style="text-align: right;">1</td>
+        <td style="text-align: right;">1</td>
+      </tr>
+      <tr>
+        <td style="text-align: right;">2023</td>
+        <td style="text-align: right;">1</td>
+        <td style="text-align: right;">3</td>
+        <td style="text-align: right;">3</td>
+        <td style="text-align: right;">4</td>
+        <td style="text-align: right;">3</td>
+        <td style="text-align: right;">2</td>
+      </tr>
+      <tr>
+        <td style="text-align: right;">2024</td>
+        <td style="text-align: right;">3</td>
+        <td style="text-align: right;">4</td>
+        <td style="text-align: right;">2</td>
+        <td style="text-align: right;">1</td>
+        <td style="text-align: right;">2</td>
+        <td style="text-align: right;">1</td>
+      </tr>
+      <tr>
+        <td style="text-align: right;">2025</td>
+        <td style="text-align: right;">3</td>
+        <td style="text-align: right;">1</td>
+        <td style="text-align: right;">1</td>
+        <td style="text-align: right;">1</td>
+        <td style="text-align: right;">1</td>
+        <td style="text-align: right;">1</td>
+      </tr>
+      <tr>
+        <td style="text-align: right;">2026</td>
+        <td style="text-align: right;">2</td>
+        <td style="text-align: right;">1</td>
+        <td style="text-align: right;">1</td>
+        <td style="text-align: right;">1</td>
+        <td style="text-align: right;">1</td>
+        <td style="text-align: right;">1</td>
+      </tr>
+      <tr>
+        <td style="text-align: right;">Top-1</td>
+        <td style="text-align: right;">30%</td>
+        <td style="text-align: right;">50%</td>
+        <td style="text-align: right;">50%</td>
+        <td style="text-align: right;">70%</td>
+        <td style="text-align: right;">50%</td>
+        <td style="text-align: right;">80%</td>
+      </tr>
+      <tr>
+        <td style="text-align: right;">Top-2</td>
+        <td style="text-align: right;">60%</td>
+        <td style="text-align: right;">60%</td>
+        <td style="text-align: right;">80%</td>
+        <td style="text-align: right;">80%</td>
+        <td style="text-align: right;">80%</td>
+        <td style="text-align: right;">90%</td>
+      </tr>
+      <tr>
+        <td style="text-align: right;">Top-3</td>
+        <td style="text-align: right;">100%</td>
+        <td style="text-align: right;">80%</td>
+        <td style="text-align: right;">90%</td>
+        <td style="text-align: right;">80%</td>
+        <td style="text-align: right;">100%</td>
+        <td style="text-align: right;">90%</td>
+      </tr>
+      <tr>
+        <td style="text-align: right;">MRR</td>
+        <td style="text-align: right;">0.5833</td>
+        <td style="text-align: right;">0.6583</td>
+        <td style="text-align: right;">0.7000</td>
+        <td style="text-align: right;">0.7950</td>
+        <td style="text-align: right;">0.7167</td>
+        <td style="text-align: right;">0.8700</td>
+      </tr>
+    </tbody>
+  </table>
+</div>
+
+<p class="paragraph">Russell Westbrook (2017) was tough to predict, and the tight MVP voting that year support this observation.</p>
+
+<h2 class="post-header">Bonus: predicting the 2026-27 MVP?</h2>
+
+<p class="paragraph">Just for fun, let's try to predict this season's MVP (so far). This is quite similar to Basketball Reference's own MVP tracker which updates as the season progresses. I took the per-game stats as-is (which is a reasonable extrapolation), and calculated the cumulative stats like win shares using this formula:</p>
+
+<p class="paragraph">floor(number of games played by player / number of games played by team * 82)</p>
+
+<p class="paragraph">Then I filtered out players who did not hit 65 games (a criterion to be eligible for MVP), and ran the stats on our best model so far, Core Advanced V2 random forest. Here are the results:</p>
+
+<div class="table-responsive">
+  <table class="table table-bordered">
+    <thead>
+      <tr>
+        <th scope="col" style="text-align: right;">Rank</th>
+        <th scope="col" style="text-align: left;">Player</th>
+        <th scope="col" style="text-align: right;">Predicted share</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr>
+        <td style="text-align: right;">1</td>
+        <td style="text-align: left;">Victor Wembanyama</td>
+        <td style="text-align: right;">0.8363</td>
+      </tr>
+      <tr>
+        <td style="text-align: right;">2</td>
+        <td style="text-align: left;">Luka Dončić</td>
+        <td style="text-align: right;">0.4093</td>
+      </tr>
+      <tr>
+        <td style="text-align: right;">3</td>
+        <td style="text-align: left;">Giannis Antetokounmpo</td>
+        <td style="text-align: right;">0.4010</td>
+      </tr>
+      <tr>
+        <td style="text-align: right;">4</td>
+        <td style="text-align: left;">Jayson Tatum</td>
+        <td style="text-align: right;">0.3208</td>
+      </tr>
+      <tr>
+        <td style="text-align: right;">5</td>
+        <td style="text-align: left;">Shai Gilgeous-Alexander</td>
+        <td style="text-align: right;">0.1917</td>
+      </tr>
+      <tr>
+        <td style="text-align: right;">6</td>
+        <td style="text-align: left;">Nikola Jokić</td>
+        <td style="text-align: right;">0.1894</td>
+      </tr>
+      <tr>
+        <td style="text-align: right;">7</td>
+        <td style="text-align: left;">Alperen Şengün</td>
+        <td style="text-align: right;">0.1447</td>
+      </tr>
+      <tr>
+        <td style="text-align: right;">8</td>
+        <td style="text-align: left;">Cooper Flagg</td>
+        <td style="text-align: right;">0.1177</td>
+      </tr>
+      <tr>
+        <td style="text-align: right;">9</td>
+        <td style="text-align: left;">Karl-Anthony Towns</td>
+        <td style="text-align: right;">0.0566</td>
+      </tr>
+      <tr>
+        <td style="text-align: right;">10</td>
+        <td style="text-align: left;">Deni Avdija</td>
+        <td style="text-align: right;">0.0302</td>
+      </tr>
+    </tbody>
+  </table>
+</div>
+
+<p class="paragraph">Looks like Victor Wembanyama is running away with it. Sorry Luka :(</p>
+
+<h2 class="post-header">Acknowledgements</h2>
+
+<p class="paragraph">Almost all of my research and training data is derived from <a href="https://www.basketball-reference.com/" target="_blank" rel="noopener noreferrer">Basketball Reference</a>. I'd also like to shout out this <a href="https://www.kaggle.com/code/robertsunderhaft/predicting-the-nba-mvp" target="_blank" rel="noopener noreferrer">Kaggle post</a> for setting a good foundation and giving me inspiration for various models.</p>
+
+<p class="paragraph">This project is also inspired by Basketball Reference's own <a href="https://www.basketball-reference.com/blog/index59b6.html?p=3898" target="_blank" rel="noopener noreferrer">MVP tracker</a>. We managed to surpass it slightly, which I'm quite proud of. That said, I've definitely only scratched the surface of the ways you can make use of the data.</p>
+
+<p class="paragraph">I had so much fun working on this project; it was also a perfect opportunity to brush up on machine learning fundamentals. I'm open to discussing anything about the project, to talk about the NBA MVP, modelling, or just anything in general. Also, I invite you to give this endeavour a shot yourself, perhaps you can do even better than me. Oh, and if you somehow design a model that correctly predicts Steve Nash's MVPs, you are a legend.</p>
+
+<p class="paragraph">Thanks for reading! Hopefully Lebron wins his 5th ring.</p>
+
+<h2 class="post-header">Notes</h2>
+
+<ol class="footnotes">
+
+<li id="fn-1">There is the unfortunate 1989–90 season: Magic Johnson won MVP despite receiving <i>fewer</i> first-place votes than Charles Barkley, who came in second. That must have been really sad (for Charles Barkley). <a href="#fnref-1" aria-label="Back to note 1">↩</a></li>
+
+<li id="fn-2">Yes, these are two different George Johnsons. <a href="#fnref-2" aria-label="Back to note 2">↩</a></li>
+
+</ol>
+</main>
+
+<footer class="footer-container text-center">
+  <div class="container">
+    <div class="row">
+      <div class="col-xs-12">
+        <p>© 2027 Roger Zhang</p>
+      </div>
+    </div>
+  </div>
+</footer>
+
+<script>
+  document.addEventListener("DOMContentLoaded", function (event) {
+    navActivePage();
+  });
+</script>
+<script type="text/javascript" src="../main.js"></script>
+</body>
+
+</html>
+
+
